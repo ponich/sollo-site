@@ -473,6 +473,13 @@ function initPromoVideo() {
     }, { threshold: 0.4 }).observe(video);
   }
 
+  // Business video: show the closing caption over the last seconds
+  const captionAt = Number(video.dataset.captionAt);
+  const caption = $('.promo__caption');
+  if (captionAt && caption) {
+    video.addEventListener('timeupdate', () => caption.classList.toggle('is-visible', video.currentTime >= captionAt));
+  }
+
   sound.addEventListener('click', () => {
     video.muted = !video.muted;
     if (!video.muted) {

@@ -215,6 +215,32 @@ module.exports = function makeExtraPages(h) {
       </div>
     </section>
 
+    <section class="promo promo--business" id="video">
+      <div class="container promo__inner">
+        <div class="promo__text">
+          <p class="kicker">10 секунд</p>
+          <h2>Можна тягати генератор. А можна навіть не думати про відключення</h2>
+          <p class="section-lead">Генератор треба витягти, завести, заправити і терпіти шум та дим біля входу. Інвертор з акумуляторами перемикає аптеку чи кав'ярню сам — тихо і за мілісекунди.</p>
+          <div class="promo__actions">
+            <a href="#bizcalc" class="btn btn--primary">Порахувати окупність</a>
+            <a href="#contact" class="btn btn--outline" data-consult="Бізнес: потрібен розрахунок резервного живлення">Консультація інженера</a>
+          </div>
+        </div>
+        <div class="promo__media">
+          <video class="promo__video" src="/video/business.mp4#t=0.1" muted loop playsinline preload="metadata" data-caption-at="7.6" aria-label="Відео: аптекарка мучиться з генератором, а з інвертором аптека спокійно працює під час відключення"></video>
+          <div class="promo__caption" aria-hidden="true">
+            <strong>Не тягайте генератор — встановіть інвертор</strong>
+            <span>Тихо. Без бензину. Окупається приблизно за рік.</span>
+            <span class="promo__brand"><img src="/favicon.svg" alt="" width="28" height="28">Світло ON · svitlo-on.com</span>
+          </div>
+          <button type="button" class="promo__sound" aria-pressed="false" aria-label="Увімкнути звук">
+            <svg class="promo__sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+            <svg class="promo__sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <section class="pharmacy">
       <div class="container">
         <div class="section-head">
