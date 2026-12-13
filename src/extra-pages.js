@@ -227,11 +227,12 @@ module.exports = function makeExtraPages(h) {
           </div>
         </div>
         <div class="promo__media">
-          <video class="promo__video" src="/video/business.mp4#t=0.1" muted loop playsinline preload="metadata" data-caption-at="7.6" aria-label="Відео: аптекарка мучиться з генератором, а з інвертором аптека спокійно працює під час відключення"></video>
+          <video class="promo__video" src="/video/business.mp4#t=0.1" muted playsinline preload="metadata" data-caption-at="7.6" data-play-once aria-label="Відео: аптекарка мучиться з генератором, а з інвертором аптека спокійно працює під час відключення"></video>
           <div class="promo__caption" aria-hidden="true">
             <strong>Не тягайте генератор — встановіть інвертор</strong>
             <span>Тихо. Без бензину. Окупається приблизно за рік.</span>
             <span class="promo__brand"><img src="/favicon.svg" alt="" width="28" height="28">Світло ON · svitlo-on.com</span>
+            <span class="promo__contacts">${esc(site.phoneLabel)} · ${esc(site.phone2Label)} · Telegram ${esc(site.telegramLabel)}</span>
           </div>
           <button type="button" class="promo__sound" aria-pressed="false" aria-label="Увімкнути звук">
             <svg class="promo__sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>

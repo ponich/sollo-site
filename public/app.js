@@ -466,9 +466,14 @@ function initPromoVideo() {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion) video.controls = true;
 
+  // A play-once video stops on its last frame (the caption with our contacts) and is not restarted on scroll
+  let finished = false;
+  if ('playOnce' in video.dataset) video.addEventListener('ended', () => { finished = true; });
+  // Clicking the finished video plays it again
+  video.addEventListener('click', () => { if (finished) { finished = false; video.currentTime = 0; video.play().catch(() => {}); } });
   if ('IntersectionObserver' in window && !reduceMotion) {
     new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) video.play().catch(() => {});
+      if (entry.isIntersecting && !finished) video.play().catch(() => {});
       else video.pause();
     }, { threshold: 0.4 }).observe(video);
   }
