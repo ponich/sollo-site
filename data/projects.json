@@ -1,5 +1,61 @@
 [
   {
+    "id": "osbb-bazhana-16",
+    "slug": "osbb-bazhana-16-kyiv",
+    "type": "lift",
+    "title": "ОСББ «Оберіг на Позняках», просп. Миколи Бажана, 16: резервне живлення будинку",
+    "city": "Київ",
+    "date": "2026-01",
+    "summary": "Резервне живлення багатоповерхівки на Позняках: ліфт у кожному під'їзді і насоси працюють під час відключень. Гібридні інвертори Felicity, Growatt і Deye та літієві акумулятори.",
+    "task": "Під час відключень у будинку зупинялися ліфти і насоси, які подають воду на верхні поверхи. ОСББ потрібна була система, яка тримає їх без генератора.",
+    "solution": "Встановили кілька трифазних гібридних інверторів Felicity і Growatt по 20 кВт та Deye на 12 кВт. Підключили літієві акумулятори Felicity на 16 кВт·год і батареї на 8,3 кВт·год, зібрані під замовлення. Змонтували щити з контакторами для автоматичного перемикання і акуратно проклали кабелі в гофрі.",
+    "result": "Коли зникає світло, ліфт у кожному під'їзді і насоси автоматично переходять на акумулятори. Мешканці користуються ліфтами, а вода на верхніх поверхах не зникає.",
+    "equipment": [
+      {
+        "name": "Гібридний інвертор Felicity 20 кВт",
+        "category": "lift",
+        "powerKw": 20,
+        "qty": 2
+      },
+      {
+        "name": "Гібридний інвертор Growatt 20 кВт",
+        "category": "lift",
+        "powerKw": 20,
+        "qty": 1
+      },
+      {
+        "name": "Гібридний інвертор Deye 12 кВт",
+        "category": "lift",
+        "powerKw": 12,
+        "qty": 1
+      },
+      {
+        "name": "Акумулятор Felicity 16 кВт·год",
+        "category": "battery",
+        "capacityKwh": 16,
+        "qty": 5
+      },
+      {
+        "name": "Акумулятор, зібраний під замовлення, 8,3 кВт·год",
+        "category": "battery",
+        "capacityKwh": 8.3,
+        "qty": 11
+      }
+    ],
+    "mountingKit": "three",
+    "cover": "/projects/osbb-bazhana-16-1.jpg",
+    "photos": [
+      "/projects/osbb-bazhana-16-1.jpg",
+      "/projects/osbb-bazhana-16-2.jpg",
+      "/projects/osbb-bazhana-16-3.jpg",
+      "/projects/osbb-bazhana-16-4.jpg",
+      "/projects/osbb-bazhana-16-5.jpg",
+      "/projects/osbb-bazhana-16-6.jpg",
+      "/projects/osbb-bazhana-16-7.jpg",
+      "/projects/osbb-bazhana-16-8.jpg"
+    ]
+  },
+  {
     "id": "kvartyra-kyiv-deye-6k-lg-chem",
     "slug": "kvartyra-kyiv-deye-6k-lg-chem",
     "type": "apartment",
@@ -11,9 +67,23 @@
     "solution": "Змонтували інвертор Deye 6 кВт на стіну поруч з електрощитком, акумулятор LG Chem 5 кВт·год поставили поруч. Акуратно підключили кабелі, вивели резервну лінію і налаштували інвертор.",
     "result": "Коли зникає світло, квартира автоматично переходить на акумулятор. Перемикання непомітне: техніка не вимикається, інтернет працює.",
     "installDays": 1,
-    "equipment": [{ "id": "deye-sun-6k-sg05lp1", "qty": 1 }, { "name": "Акумулятор LG Chem 5 кВт·год", "category": "battery", "capacityKwh": 5, "qty": 1 }],
+    "equipment": [
+      {
+        "id": "deye-sun-6k-sg05lp1",
+        "qty": 1
+      },
+      {
+        "name": "Акумулятор LG Chem 5 кВт·год",
+        "category": "battery",
+        "capacityKwh": 5,
+        "qty": 1
+      }
+    ],
     "mountingKit": "single",
     "cover": "/projects/kvartyra-kyiv-deye-6k-lg-chem-1.jpg",
-    "photos": ["/projects/kvartyra-kyiv-deye-6k-lg-chem-1.jpg", "/projects/kvartyra-kyiv-deye-6k-lg-chem-2.jpg"]
+    "photos": [
+      "/projects/kvartyra-kyiv-deye-6k-lg-chem-1.jpg",
+      "/projects/kvartyra-kyiv-deye-6k-lg-chem-2.jpg"
+    ]
   }
 ]

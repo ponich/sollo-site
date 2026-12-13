@@ -18,6 +18,9 @@ const formatKwh = (value) => `${value.toLocaleString('uk-UA', { maximumFractionD
 const absoluteUrl = (path) => `${site.url}${path}`;
 const PROJECTS_PATH = '/nashi-roboty/';
 const SERVICES_PATH = '/posluhy/';
+const OSBB_PATH = '/dlya-osbb/';
+const BUSINESS_PATH = '/dlya-biznesu/';
+const ARTICLES_PATH = '/statti/';
 const projectPath = (project) => `${PROJECTS_PATH}${project.slug}/`;
 const categoryPath = (category) => `/${CATEGORIES[category].slug}/`;
 const productPath = (product) => `${categoryPath(product.category)}${product.slug}/`;
@@ -346,11 +349,11 @@ function header() {
     <div class="container topbar__inner">
       ${logo()}
       <nav class="nav" id="site-nav" aria-label="Головне меню">
-        <a href="/#calculator">Калькулятор</a>
         <a href="${categoryPath('kit')}">Комплекти</a>
         <a href="${categoryPath('inverter')}">Інвертори</a>
         <a href="${categoryPath('battery')}">Акумулятори</a>
-        <a href="${categoryPath('lift')}">Ліфти ОСББ</a>
+        <a href="${OSBB_PATH}">Для ОСББ</a>
+        <a href="${BUSINESS_PATH}">Для бізнесу</a>
         <a href="${SERVICES_PATH}">Послуги</a>
         <a href="${PROJECTS_PATH}">Наші роботи</a>
       </nav>
@@ -385,6 +388,13 @@ function footer() {
         <a href="${SERVICES_PATH}">Монтаж і сервіс</a>
         <a href="${PROJECTS_PATH}">Наші роботи</a>
         <a href="/#calculator">Калькулятор підбору</a>
+      </nav>
+      <nav class="footer__nav" aria-label="Рішення">
+        <span class="footer__title">Рішення</span>
+        <a href="${OSBB_PATH}">Для ОСББ</a>
+        <a href="${BUSINESS_PATH}">Для бізнесу</a>
+        <a href="${ARTICLES_PATH}">Статті</a>
+        <a href="${ARTICLES_PATH}svitlodim-dlya-osbb/">Програма «СвітлоДІМ»</a>
       </nav>
       <div class="footer__nav">
         <span class="footer__title">Контакти</span>
@@ -948,7 +958,7 @@ function homePage(products, projects, assetVersion) {
           </div>
           <div class="page-head__actions">
             <a class="btn btn--primary" href="${categoryPath('lift')}">Інвертори для ліфтів</a>
-            <a class="btn btn--outline" href="#contact" data-consult="Резервне живлення ліфта для ОСББ: потрібен огляд і розрахунок">Замовити огляд ліфта</a>
+            <a class="btn btn--outline" href="${OSBB_PATH}">Для ОСББ і програма «СвітлоДІМ»</a>
           </div>
         </div>
       </div>
@@ -1284,7 +1294,7 @@ function projectCard(project) {
         <dl class="project-card__stats">
           <div><dt>Інвертор</dt><dd>${formatKw(project.powerKw)}</dd></div>
           <div><dt>Батареї</dt><dd>${formatKwh(project.capacityKwh)}</dd></div>
-          <div><dt>Монтаж</dt><dd>${project.installDays} ${project.installDays === 1 ? 'день' : 'дні'}</dd></div>
+          ${project.installDays ? `<div><dt>Монтаж</dt><dd>${project.installDays} ${project.installDays === 1 ? 'день' : 'дні'}</dd></div>` : ''}
         </dl>
       </div>
     </article>`;
@@ -1435,7 +1445,7 @@ function projectPage(project, projects, assetVersion) {
           <dl class="case__facts">
             <div><dt>Інвертор</dt><dd>${formatKw(project.powerKw)}</dd></div>
             <div><dt>Батареї</dt><dd>${formatKwh(project.capacityKwh)}</dd></div>
-            <div><dt>Монтаж</dt><dd>${project.installDays} ${project.installDays === 1 ? 'день' : 'дні'}</dd></div>
+            ${project.installDays ? `<div><dt>Монтаж</dt><dd>${project.installDays} ${project.installDays === 1 ? 'день' : 'дні'}</dd></div>` : ''}
             <div><dt>Мережа</dt><dd>${project.mountingKit === 'three' ? '3 фази' : '1 фаза'}</dd></div>
           </dl>
         </div>
@@ -1489,4 +1499,6 @@ function projectPage(project, projects, assetVersion) {
   });
 }
 
-module.exports = { servicesPage, SERVICES_PATH, prepareProjects, projectsListPage, projectPage, projectPath, PROJECTS_PATH, prepareCatalog, homePage, categoryPage, productPage, notFoundPage, categoryPath, productPath, absoluteUrl, CATEGORIES };
+const extraPages = require('./extra-pages')({ picture, layout, breadcrumbs, breadcrumbSchema, storeSchema, storeId, contactSection, formatPrice, formatNumber, esc, categoryPath, productPath, site, absoluteUrl });
+
+module.exports = { extraPages, servicesPage, SERVICES_PATH, prepareProjects, projectsListPage, projectPage, projectPath, PROJECTS_PATH, prepareCatalog, homePage, categoryPage, productPage, notFoundPage, categoryPath, productPath, absoluteUrl, CATEGORIES };

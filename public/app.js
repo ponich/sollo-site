@@ -484,6 +484,27 @@ function initPromoVideo() {
   });
 }
 
+// Business page: generator fuel vs. inverter charging, and how fast the system pays back
+function initBizCalc() {
+  const form = $('#bizcalc-form');
+  if (!form) return;
+  const money = (value) => `${new Intl.NumberFormat('uk-UA').format(Math.round(value))} грн`;
+  const out = (name, text) => { $(`[data-out="${name}"]`, form).textContent = text; };
+  const update = () => {
+    const v = (name) => Math.max(0, Number(String(form.elements[name].value).replace(',', '.')) || 0);
+    const hours = v('hours') * v('days');
+    const gen = v('liters') * v('fuel') * hours;
+    const grid = v('load') * v('kwh') * hours;
+    const saving = gen - grid;
+    out('gen', money(gen));
+    out('grid', money(grid));
+    out('saving', saving > 0 ? money(saving) : '—');
+    out('payback', saving > 0 ? `${Math.ceil(v('system') / saving)} міс.` : 'не окупиться');
+  };
+  form.addEventListener('input', update);
+  update();
+}
+
 initMenu();
 initPromoVideo();
 initCalculator();
@@ -492,3 +513,4 @@ initProjectFilters();
 initLightbox();
 initConsultLinks();
 initLeadForm();
+initBizCalc();
