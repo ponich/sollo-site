@@ -218,7 +218,7 @@ function productCard(product, index = 0) {
 function kitCard(kit, featured) {
   const url = productPath(kit);
   return `
-    <article class="kit${featured ? ' kit--featured' : ''}">
+    <article class="kit">
       ${featured ? '<span class="kit__ribbon">Найчастіше обирають</span>' : ''}
       <a class="kit__photo" href="${url}" tabindex="-1" aria-hidden="true">
         ${picture({ photoId: kit.image, widths: [480, 800, 1200], sizes: '(max-width: 760px) 100vw, 25vw' })}
@@ -237,7 +237,7 @@ function kitCard(kit, featured) {
         </ul>
         <div class="kit__footer">
           <div class="kit__price">${priceHtml(kit)}<span class="kit__price-note">обладнання і монтажний набір</span></div>
-          <a class="btn ${featured ? 'btn--primary' : 'btn--outline'}" href="${url}">Детальніше</a>
+          <a class="btn btn--outline" href="${url}">Детальніше</a>
         </div>
       </div>
     </article>`;
@@ -589,7 +589,7 @@ function approachSection() {
           <div class="choice__why">
             <h3>Чому це вигідно вам</h3>
             <ul class="checklist">${CHOICE_PERKS.map((perk) => `<li>${esc(perk)}</li>`).join('')}</ul>
-            <a class="btn btn--primary" href="#contact" data-consult="Потрібен підбір і розрахунок системи">Отримати підбір</a>
+            <a class="btn btn--primary" href="#calculator">Підібрати систему</a>
           </div>
         </div>
       </div>
@@ -664,7 +664,7 @@ function homePage(products, projects, assetVersion) {
           <h1>Підберемо і встановимо резервне живлення, щоб світло було, навіть коли його <em>вимкнули</em></h1>
           <p class="hero__lead">Порахуємо, яка система потрібна саме вам, допоможемо вигідно купити обладнання будь-якого бренду і професійно його встановимо. Або встановимо те, що ви вже обрали самі.</p>
           <div class="hero__actions">
-            <a href="#contact" class="btn btn--primary btn--lg" data-consult="Потрібен підбір і розрахунок системи">Підібрати систему</a>
+            <a href="#calculator" class="btn btn--primary btn--lg">Підібрати систему</a>
             <a href="#bundles" class="btn btn--ghost btn--lg">Збірки та ціни</a>
           </div>
         </div>
