@@ -544,6 +544,114 @@ function calculatorData(products) {
       <script type="application/json" id="pricing-data">${JSON.stringify({ ...site.pricing, minHomeInverterKw: site.minHomeInverterKw })}</script>`;
 }
 
+const BUNDLES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'bundles.json'), 'utf8'));
+
+const APPROACH_STEPS = [
+  ['Підбір', 'Розпитаємо, що має працювати під час відключень, і підберемо інвертор та акумулятор без переплати «з запасом».'],
+  ['Розрахунок', 'Порахуємо потужність, ємність і вартість кількох варіантів від різних виробників, щоб було з чим порівняти.'],
+  ['Допомога з покупкою', 'Підкажемо, де вигідно купити саме зараз, перевіримо сумісність і комплектацію до оплати.'],
+  ['Встановлення', 'Змонтуємо, налаштуємо і пояснимо, як користуватися. Квартира — зазвичай за 1 день.'],
+];
+
+const CHOICE_PERKS = [
+  'Ви самі вирішуєте, який бренд і в якому магазині купувати.',
+  'Ми не прив\'язані до одного виробника, тому радимо те, що підходить вам, а не те, що лежить на складі.',
+  'Можна порівняти кілька варіантів і вибрати свій бюджет.',
+  'Уже купили обладнання? Встановимо і налаштуємо його так само ретельно.',
+];
+
+function approachSection() {
+  return `
+    <section class="approach" id="approach">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Як ми допомагаємо</p>
+            <h2>Від питання «що купити?» до світла в розетці</h2>
+          </div>
+          <p class="section-lead">Наша головна робота — допомогти вам обрати правильну систему, купити її вигідно і встановити як слід.</p>
+        </div>
+        <ol class="approach__steps">${APPROACH_STEPS.map(([title, text], i) => `
+          <li class="approach__step"><span class="approach__num">${i + 1}</span><h3>${title}</h3><p>${text}</p></li>`).join('')}
+        </ol>
+        <div class="choice">
+          <div class="choice__options">
+            <div class="choice__option">
+              <h3>Підберемо під вас</h3>
+              <p>Розкажіть, що має працювати без світла, а ми запропонуємо кілька збірок від різних виробників з цінами.</p>
+            </div>
+            <div class="choice__or" aria-hidden="true">або</div>
+            <div class="choice__option">
+              <h3>Встановимо ваше обладнання</h3>
+              <p>Купили інвертор чи акумулятор самі? Перевіримо, змонтуємо і налаштуємо.</p>
+            </div>
+          </div>
+          <div class="choice__why">
+            <h3>Чому це вигідно вам</h3>
+            <ul class="checklist">${CHOICE_PERKS.map((perk) => `<li>${esc(perk)}</li>`).join('')}</ul>
+            <a class="btn btn--primary" href="#contact" data-consult="Потрібен підбір і розрахунок системи">Отримати підбір</a>
+          </div>
+        </div>
+      </div>
+    </section>`;
+}
+
+const formatPriceRange = (min, max) => `${formatNumber(min)} – ${formatNumber(max)} грн`;
+
+function bundleCard(bundle) {
+  const consult = `Збірка ${bundle.brand}: ${bundle.inverter} + ${bundle.battery}`;
+  return `
+    <article class="bundle">
+      ${bundle.image ? `<div class="bundle__media">${picture({ photoId: bundle.image, alt: `Збірка ${bundle.inverter} і ${bundle.battery}` })}</div>` : ''}
+      <div class="bundle__head">
+        <span class="bundle__brand">${esc(bundle.brand)}</span>
+        ${bundle.badge ? `<span class="bundle__badge">${esc(bundle.badge)}</span>` : ''}
+      </div>
+      <h3>${esc(bundle.title)}</h3>
+      <ul class="bundle__parts">
+        <li><span>Інвертор</span>${esc(bundle.inverter)}</li>
+        <li><span>Акумулятор</span>${esc(bundle.battery)}</li>
+      </ul>
+      <dl class="bundle__specs">
+        <div><dt>Потужність</dt><dd>${formatKw(bundle.powerKw)}</dd></div>
+        <div><dt>Ємність</dt><dd>${formatKwh(bundle.capacityKwh)}</dd></div>
+        <div><dt>Мережа</dt><dd>${bundle.phases === 3 ? '3 фази' : '1 фаза'}</dd></div>
+      </dl>
+      <p class="bundle__note">${esc(bundle.note)}</p>
+      <div class="bundle__price">
+        <small>Орієнтовно, обладнання</small>
+        <strong>${formatPriceRange(bundle.priceMin, bundle.priceMax)}</strong>
+      </div>
+      <a class="btn btn--outline" href="#contact" data-consult="${esc(consult)}">Порахувати для мене</a>
+    </article>`;
+}
+
+function bundlesSection() {
+  return `
+    <section class="bundles" id="bundles">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Свіжі збірки</p>
+            <h2>Популярні збірки від різних виробників</h2>
+          </div>
+          <p class="section-lead">Інвертор і акумулятор одного бренду, які добре працюють разом. Це приклади: підберемо будь-яку іншу збірку під ваші прилади і бюджет.</p>
+        </div>
+        <p class="bundles__warning"><strong>Ціни орієнтовні</strong> (станом на ${esc(BUNDLES.pricesAsOf)}): вони залежать від магазину, наявності і курсу. Точну вартість порахуємо під вас.</p>
+        <div class="bundles__grid">
+          ${BUNDLES.bundles.map(bundleCard).join('')}
+          <article class="bundle bundle--own">
+            <span class="bundle__brand">Ваше обладнання</span>
+            <h3>Вже маєте інвертор чи акумулятор?</h3>
+            <p>Встановимо обладнання будь-якого виробника: перевіримо сумісність, змонтуємо, налаштуємо і пояснимо, як користуватися.</p>
+            <p class="bundle__price"><small>Монтаж і налаштування</small><strong>від ${formatPrice(site.pricing.installation)}</strong></p>
+            <a class="btn btn--primary" href="#contact" data-consult="Встановлення мого обладнання">Замовити встановлення</a>
+          </article>
+        </div>
+      </div>
+    </section>`;
+}
+
 function homePage(products, projects, assetVersion) {
   const kits = products.filter((p) => p.category === 'kit');
   const catalog = products.filter((p) => p.category === 'inverter' || p.category === 'battery');
@@ -552,12 +660,12 @@ function homePage(products, projects, assetVersion) {
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__content">
-          <p class="eyebrow"><span class="pulse"></span>Графіки відключень — не ваша проблема</p>
-          <h1>Гібридні інвертори: світло вдома, навіть коли його <em>вимкнули</em></h1>
-          <p class="hero__lead">Інвертор з акумулятором перемикає квартиру чи будинок на резерв за мілісекунди. Роутер не перезавантажується, холодильник працює, котел гріє. Тихо, без генератора і бензину.</p>
+          <p class="eyebrow"><span class="pulse"></span>Підбір · розрахунок · покупка · монтаж</p>
+          <h1>Підберемо і встановимо резервне живлення, щоб світло було, навіть коли його <em>вимкнули</em></h1>
+          <p class="hero__lead">Порахуємо, яка система потрібна саме вам, допоможемо вигідно купити обладнання будь-якого бренду і професійно його встановимо. Або встановимо те, що ви вже обрали самі.</p>
           <div class="hero__actions">
-            <a href="#calculator" class="btn btn--primary btn--lg">Порахувати свою систему</a>
-            <a href="${categoryPath('kit')}" class="btn btn--ghost btn--lg">Готові комплекти</a>
+            <a href="#contact" class="btn btn--primary btn--lg" data-consult="Потрібен підбір і розрахунок системи">Підібрати систему</a>
+            <a href="#bundles" class="btn btn--ghost btn--lg">Збірки та ціни</a>
           </div>
         </div>
         <div class="hero__visual">
@@ -619,7 +727,7 @@ function homePage(products, projects, assetVersion) {
           <li><strong>&lt; 10 мс</strong><span>перемикання на акумулятор</span></li>
           <li><strong>6 000+</strong><span>циклів заряду LiFePO4</span></li>
           <li><strong>1 день</strong><span>монтаж у квартирі</span></li>
-          <li><strong>6 кВт</strong><span>вистачає звичайній квартирі</span></li>
+          <li><strong>Будь-який</strong><span>бренд на ваш вибір</span></li>
         </ul>
       </div>
     </section>
@@ -630,6 +738,11 @@ function homePage(products, projects, assetVersion) {
         <span>Deye</span><span>Felicity</span><span>Growatt</span><span>Solis</span><span>LuxPower</span><span>MUST</span>
       </div>
     </div>
+
+
+    ${approachSection()}
+
+    ${bundlesSection()}
 
     <section class="promo" id="video">
       <div class="container promo__inner">
@@ -903,8 +1016,8 @@ function homePage(products, projects, assetVersion) {
     ${contactSection()}`;
 
   return layout({
-    title: `Гібридні інвертори та акумулятори для дому | ${site.name}`,
-    description: 'Гібридні інвертори Deye, Growatt, Victron і LiFePO4 акумулятори для квартири, будинку та бізнесу. Калькулятор підбору, доставка по Україні, монтаж під ключ.',
+    title: `Підбір і встановлення інверторів та акумуляторів | ${site.name}`,
+    description: 'Підберемо, порахуємо і встановимо резервне живлення: інвертори та акумулятори Deye, Growatt, MUST, Felicity для квартири, будинку і бізнесу. Встановимо і ваше обладнання.',
     path: '/',
     body,
     graph: [storeSchema(), websiteSchema(), faqSchema(), itemListSchema([...kits, ...catalog, ...lifts])],

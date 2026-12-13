@@ -1,0 +1,71 @@
+{
+  "pricesAsOf": "грудень 2026",
+  "bundles": [
+    {
+      "brand": "Deye",
+      "image": "/products/bundle-deye6k.jpg",
+      "title": "Квартира або невеликий будинок",
+      "inverter": "Deye SUN-6K-SG05LP1-EU",
+      "battery": "Deye SE-G5.1 Pro-B",
+      "powerKw": 6,
+      "capacityKwh": 5.12,
+      "phases": 1,
+      "priceMin": 75000,
+      "priceMax": 95000,
+      "badge": "Найпопулярніша",
+      "note": "Рідна пара одного виробника. Нічний тариф, сонячні панелі, генератор."
+    },
+    {
+      "brand": "Deye",
+      "image": "/products/bundle-deye12k.jpg",
+      "title": "Будинок 100–150 м², 3 фази",
+      "inverter": "Deye SUN-12K-SG04LP3-EU",
+      "battery": "Deye SE-F16-L",
+      "powerKw": 12,
+      "capacityKwh": 16,
+      "phases": 3,
+      "priceMin": 170000,
+      "priceMax": 220000,
+      "note": "Трифазна система для сучасного будинку: котел, насоси, бойлер."
+    },
+    {
+      "brand": "Growatt",
+      "image": "/products/bundle-growatt.jpg",
+      "title": "Квартира або дача",
+      "inverter": "Growatt SPF 6000 ES Plus",
+      "battery": "Growatt HOPE 5.0L-B1",
+      "powerKw": 6,
+      "capacityKwh": 5.12,
+      "phases": 1,
+      "priceMin": 65000,
+      "priceMax": 90000,
+      "note": "Проста і надійна схема. Можна підключити сонячні панелі."
+    },
+    {
+      "brand": "MUST",
+      "image": "/products/bundle-must.jpg",
+      "title": "Квартира, бюджетний варіант",
+      "inverter": "MUST PV19-6248 EXP",
+      "battery": "MUST LP16-48100",
+      "powerKw": 6.2,
+      "capacityKwh": 5.12,
+      "phases": 1,
+      "priceMin": 70000,
+      "priceMax": 85000,
+      "note": "Інвертор і акумулятор одного бренду, які працюють разом без налаштувань сумісності."
+    },
+    {
+      "brand": "Felicity",
+      "image": "/products/bundle-felicity.jpg",
+      "title": "Квартира, бюджетний варіант",
+      "inverter": "Felicity IVEM6048-II",
+      "battery": "Felicity FLA48100",
+      "powerKw": 6,
+      "capacityKwh": 5.12,
+      "phases": 1,
+      "priceMin": 68000,
+      "priceMax": 80000,
+      "note": "Доступна ціна і швидкий запуск. Добре тримає світло, роутер і холодильник."
+    }
+  ]
+}
