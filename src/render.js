@@ -1270,6 +1270,7 @@ function prepareProjects(rawProjects, products) {
         ...project,
         equipment,
         powerKw: inverters.reduce((sum, item) => sum + item.product.powerKw * item.qty, 0),
+        inverterPowers: inverters.flatMap((item) => Array(item.qty).fill(item.product.powerKw)).sort((a, b) => b - a),
         capacityKwh: batteries.reduce((sum, item) => sum + item.product.capacityKwh * item.qty, 0),
       };
     })
@@ -1292,7 +1293,7 @@ function projectCard(project) {
         <div class="project-card__meta">${esc(project.city)} · ${formatMonth(project.date)} ${draftChip(project)}</div>
         <h3><a href="${url}">${esc(project.title)}</a></h3>
         <dl class="project-card__stats">
-          <div><dt>Інвертор</dt><dd>${formatKw(project.powerKw)}</dd></div>
+          <div><dt>${project.inverterPowers.length > 1 ? 'Інвертори' : 'Інвертор'}</dt><dd>${project.inverterPowers.length > 1 ? project.inverterPowers.join(' + ') + ' кВт' : formatKw(project.powerKw)}</dd></div>
           <div><dt>Батареї</dt><dd>${formatKwh(project.capacityKwh)}</dd></div>
           ${project.installDays ? `<div><dt>Монтаж</dt><dd>${project.installDays} ${project.installDays === 1 ? 'день' : 'дні'}</dd></div>` : ''}
         </dl>
@@ -1443,7 +1444,7 @@ function projectPage(project, projects, assetVersion) {
             <p class="section-lead">${esc(project.summary)}</p>
           </div>
           <dl class="case__facts">
-            <div><dt>Інвертор</dt><dd>${formatKw(project.powerKw)}</dd></div>
+            <div><dt>${project.inverterPowers.length > 1 ? 'Інвертори' : 'Інвертор'}</dt><dd>${project.inverterPowers.length > 1 ? project.inverterPowers.join(' + ') + ' кВт' : formatKw(project.powerKw)}</dd></div>
             <div><dt>Батареї</dt><dd>${formatKwh(project.capacityKwh)}</dd></div>
             ${project.installDays ? `<div><dt>Монтаж</dt><dd>${project.installDays} ${project.installDays === 1 ? 'день' : 'дні'}</dd></div>` : ''}
             <div><dt>Мережа</dt><dd>${project.mountingKit === 'three' ? '3 фази' : '1 фаза'}</dd></div>
