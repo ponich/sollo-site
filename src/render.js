@@ -1252,6 +1252,14 @@ function formatMonth(yearMonth) {
   return `${MONTHS[month - 1]} ${year}`;
 }
 
+// How the inverter power reads on a case: one unit, several listed units, or a total the client gave us
+function inverterSummary(project, inverters) {
+  if (project.inverterTotalKw) return { inverterLabel: 'Інвертори', inverterValue: `${formatKw(project.inverterTotalKw)} разом` };
+  const powers = inverters.flatMap((item) => Array(item.qty).fill(item.product.powerKw)).sort((a, b) => b - a);
+  if (powers.length > 1) return { inverterLabel: 'Інвертори', inverterValue: `${powers.join(' + ')} кВт` };
+  return { inverterLabel: 'Інвертор', inverterValue: formatKw(powers[0] || 0) };
+}
+
 function prepareProjects(rawProjects, products) {
   const byId = new Map(products.map((p) => [p.id, p]));
   return rawProjects
@@ -1269,8 +1277,8 @@ function prepareProjects(rawProjects, products) {
       return {
         ...project,
         equipment,
-        powerKw: inverters.reduce((sum, item) => sum + item.product.powerKw * item.qty, 0),
-        inverterPowers: inverters.flatMap((item) => Array(item.qty).fill(item.product.powerKw)).sort((a, b) => b - a),
+        powerKw: project.inverterTotalKw || inverters.reduce((sum, item) => sum + item.product.powerKw * item.qty, 0),
+        ...inverterSummary(project, inverters),
         capacityKwh: batteries.reduce((sum, item) => sum + item.product.capacityKwh * item.qty, 0),
       };
     })
@@ -1293,7 +1301,7 @@ function projectCard(project) {
         <div class="project-card__meta">${esc(project.city)} · ${formatMonth(project.date)} ${draftChip(project)}</div>
         <h3><a href="${url}">${esc(project.title)}</a></h3>
         <dl class="project-card__stats">
-          <div><dt>${project.inverterPowers.length > 1 ? 'Інвертори' : 'Інвертор'}</dt><dd>${project.inverterPowers.length > 1 ? project.inverterPowers.join(' + ') + ' кВт' : formatKw(project.powerKw)}</dd></div>
+          <div><dt>${project.inverterLabel}</dt><dd>${project.inverterValue}</dd></div>
           <div><dt>Батареї</dt><dd>${formatKwh(project.capacityKwh)}</dd></div>
           ${project.installDays ? `<div><dt>Монтаж</dt><dd>${project.installDays} ${project.installDays === 1 ? 'день' : 'дні'}</dd></div>` : ''}
         </dl>
@@ -1444,7 +1452,7 @@ function projectPage(project, projects, assetVersion) {
             <p class="section-lead">${esc(project.summary)}</p>
           </div>
           <dl class="case__facts">
-            <div><dt>${project.inverterPowers.length > 1 ? 'Інвертори' : 'Інвертор'}</dt><dd>${project.inverterPowers.length > 1 ? project.inverterPowers.join(' + ') + ' кВт' : formatKw(project.powerKw)}</dd></div>
+            <div><dt>${project.inverterLabel}</dt><dd>${project.inverterValue}</dd></div>
             <div><dt>Батареї</dt><dd>${formatKwh(project.capacityKwh)}</dd></div>
             ${project.installDays ? `<div><dt>Монтаж</dt><dd>${project.installDays} ${project.installDays === 1 ? 'день' : 'дні'}</dd></div>` : ''}
             <div><dt>Мережа</dt><dd>${project.mountingKit === 'three' ? '3 фази' : '1 фаза'}</dd></div>
