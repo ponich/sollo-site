@@ -356,15 +356,31 @@ function logo() {
   </a>`;
 }
 
+// Every catalog section, for the «Каталог» dropdown in the top menu
+const CATALOG_MENU = [
+  ['kit', 'Готові комплекти', 'Інвертор, батарея і монтаж під ключ'],
+  ['inverter', 'Гібридні інвертори', 'Для квартири, будинку й бізнесу'],
+  ['battery', 'Акумулятори', 'LiFePO4 на 5–16 кВт·год'],
+  ['lift', 'Для ліфтів ОСББ', 'Трифазні системи 20–30 кВт'],
+  ['commercial', 'Для бізнесу і промисловості', 'Високовольтні системи 30–125 кВт'],
+  ['grid', 'Мережеві інвертори', 'Для сонячних станцій без батарей'],
+  ['panel', 'Сонячні панелі', 'Двосторонні 620–630 Вт'],
+  ['accessory', 'Станції та аксесуари', 'Портативні станції, лічильники, генератор'],
+];
+
 function header() {
   return `
   <header class="topbar">
     <div class="container topbar__inner">
       ${logo()}
       <nav class="nav" id="site-nav" aria-label="Головне меню">
+        <div class="nav__group">
+          <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-catalog">Каталог<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav__menu" id="nav-catalog">
+            ${CATALOG_MENU.map(([category, title, note]) => `<a href="${categoryPath(category)}"><strong>${title}</strong><small>${note}</small></a>`).join('')}
+          </div>
+        </div>
         <a href="${categoryPath('kit')}">Комплекти</a>
-        <a href="${categoryPath('inverter')}">Інвертори</a>
-        <a href="${categoryPath('battery')}">Акумулятори</a>
         <a href="${OSBB_PATH}">Для ОСББ</a>
         <a href="${BUSINESS_PATH}">Для бізнесу</a>
         <a href="${SERVICES_PATH}">Послуги</a>
@@ -744,10 +760,13 @@ function baseKitOffer(kits) {
   const kit = kits.find((k) => k.id === BASE_KIT_ID);
   if (!kit) return '';
   return `<a class="hero__offer" href="${productPath(kit)}">
-            <span class="hero__offer-label">Базовий комплект</span>
-            <span class="hero__offer-text">${esc(kit.name.replace('Комплект ', ''))}: ${formatKw(kit.powerKw)} і ${formatKwh(kit.capacityKwh)}</span>
-            <strong>${formatPrice(kit.price)} під ключ</strong>
-            <span aria-hidden="true">→</span>
+            <span class="hero__offer-photo">${picture({ photoId: kit.image, alt: `${kit.name}: ${kit.parts.map((p) => p.name).join(' і ')}` })}</span>
+            <span class="hero__offer-body">
+              <span class="hero__offer-label">Базовий комплект</span>
+              <span class="hero__offer-name">${esc(kit.name.replace('Комплект ', ''))}</span>
+              <span class="hero__offer-text">${formatKw(kit.powerKw)} і ${formatKwh(kit.capacityKwh)} · щиток, монтаж і доставка</span>
+              <span class="hero__offer-price"><strong>${formatPrice(kit.price)}</strong> під ключ <span aria-hidden="true">→</span></span>
+            </span>
           </a>`;
 }
 

@@ -544,6 +544,17 @@ function initMenu() {
   };
   toggle.addEventListener('click', () => setOpen(!topbar.classList.contains('is-open')));
   topbar.querySelectorAll('.nav a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  // «Каталог» dropdown: opens on click (and on hover on desktop via CSS), closes on outside click or Escape
+  const group = topbar.querySelector('.nav__group');
+  const groupToggle = group?.querySelector('.nav__toggle');
+  const setGroup = (open) => {
+    if (!group) return;
+    group.classList.toggle('is-open', open);
+    groupToggle.setAttribute('aria-expanded', String(open));
+  };
+  groupToggle?.addEventListener('click', (event) => { event.stopPropagation(); setGroup(!group.classList.contains('is-open')); });
+  document.addEventListener('click', (event) => { if (group && !group.contains(event.target)) setGroup(false); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setGroup(false); });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
   document.addEventListener('click', (event) => { if (!topbar.contains(event.target)) setOpen(false); });
 }

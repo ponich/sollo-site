@@ -5056,3 +5056,221 @@ input[type='range'] {
   opacity: 0.75;
   font-size: 0.8rem;
 }
+
+/* Top menu: «Каталог» dropdown with every catalog section */
+.nav {
+  align-items: center;
+}
+
+.nav__group {
+  position: relative;
+}
+
+.nav__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav__toggle svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.15s;
+}
+
+.nav__group.is-open .nav__toggle svg {
+  transform: rotate(180deg);
+}
+
+.nav__menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -16px;
+  z-index: 60;
+  display: none;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 4px;
+  width: max-content;
+  padding: 12px;
+  border-radius: 18px;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 50px rgba(31, 28, 24, 0.16);
+}
+
+/* invisible bridge so the menu stays open while the pointer moves down to it */
+.nav__menu::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
+}
+
+.nav__group.is-open .nav__menu {
+  display: grid;
+}
+
+@media (hover: hover) and (min-width: 1021px) {
+  .nav__group:hover .nav__menu,
+  .nav__group:focus-within .nav__menu {
+    display: grid;
+  }
+}
+
+.topbar .nav .nav__menu a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--ink);
+  white-space: normal;
+}
+
+.topbar .nav .nav__menu a:hover {
+  background: var(--amber-glow);
+}
+
+.nav__menu strong {
+  font-size: 0.94rem;
+}
+
+.nav__menu small {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+@media (max-width: 1020px) {
+  .topbar.is-open .nav__group {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topbar.is-open .nav__toggle {
+    width: 100%;
+    justify-content: space-between;
+    padding: 14px 0;
+    font-size: 1.02rem;
+  }
+
+  .topbar.is-open .nav__menu {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr;
+    width: auto;
+    padding: 0 0 10px;
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+
+  .topbar.is-open .nav__menu::before {
+    display: none;
+  }
+
+  .topbar.is-open .nav .nav__menu a {
+    padding: 8px 12px;
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 1020px) {
+  .topbar.is-open .nav__toggle {
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .topbar.is-open .nav .nav__menu a {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* Base kit offer as a card with the kit photo */
+.hero__offer {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  max-width: 560px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.hero__offer-photo {
+  flex: 0 0 210px;
+  background: #fbf6ec;
+}
+
+.hero__offer-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__offer-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 20px;
+}
+
+.hero__offer-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero__offer-text {
+  font-size: 0.88rem;
+}
+
+.hero__offer-price {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.hero__offer-price strong {
+  font-family: var(--font-accent);
+  font-size: 1.3rem;
+  color: var(--amber-deep);
+}
+
+@media (max-width: 480px) {
+  .hero__offer {
+    flex-direction: column;
+  }
+
+  .hero__offer-photo {
+    flex-basis: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* The kit picture has a lot of empty background: zoom in on the equipment */
+.hero__offer-photo {
+  flex-basis: 230px;
+  overflow: hidden;
+}
+
+.hero__offer-photo img {
+  transform: scale(1.22);
+  transform-origin: 50% 64%;
+}
