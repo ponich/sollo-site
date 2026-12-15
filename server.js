@@ -2,7 +2,10 @@ const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const zlib = require('node:zlib');
-const { build, DIST_DIR } = require('./scripts/build');
+const crypto = require('node:crypto');
+const { build, rebuildProductPage, DIST_DIR } = require('./scripts/build');
+const site = require('./src/site');
+const { updateReviews, readReviews } = require('./src/reviews');
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || undefined;
@@ -12,6 +15,9 @@ const LEADS_FILE = path.join(DATA_DIR, 'leads.json');
 const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.svg', '.xml', '.txt']);
 const MAX_BODY_BYTES = 16 * 1024;
 const LEADS_PER_IP_PER_HOUR = 10;
+const REVIEWS_PER_IP_PER_HOUR = 5;
+const REVIEWS_SECRET = process.env.REVIEWS_SECRET || '';
+const PRODUCTS = new Map(require('./data/products.json').map((p) => [p.id, p.name]));
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -30,6 +36,7 @@ const MIME_TYPES = {
 };
 
 const recentLeadsByIp = new Map();
+const recentReviewsByIp = new Map();
 let leadsWriteQueue = Promise.resolve();
 
 function sendJson(res, status, payload) {
@@ -89,11 +96,11 @@ function clientIp(req) {
   return req.socket.remoteAddress || 'unknown';
 }
 
-function isRateLimited(ip) {
+function isRateLimited(ip, recent = recentLeadsByIp, limit = LEADS_PER_IP_PER_HOUR) {
   const hourAgo = Date.now() - 60 * 60 * 1000;
-  const timestamps = (recentLeadsByIp.get(ip) || []).filter((t) => t > hourAgo);
-  recentLeadsByIp.set(ip, timestamps);
-  if (timestamps.length >= LEADS_PER_IP_PER_HOUR) return true;
+  const timestamps = (recent.get(ip) || []).filter((t) => t > hourAgo);
+  recent.set(ip, timestamps);
+  if (timestamps.length >= limit) return true;
   timestamps.push(Date.now());
   return false;
 }
@@ -116,10 +123,26 @@ function appendLead(lead) {
   return leadsWriteQueue;
 }
 
-async function notifyTelegram(lead) {
+async function sendTelegram(text) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) return;
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text }),
+    });
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      console.error(`Telegram notification failed: ${response.status} ${body.description || ''}`);
+    }
+  } catch (error) {
+    console.error('Telegram notification failed:', error.message);
+  }
+}
+
+function notifyTelegram(lead) {
   const contactLabels = { phone: 'дзвінок', telegram: 'Telegram', viber: 'Viber', whatsapp: 'WhatsApp' };
   const lines = [
     `Нова заявка #${lead.id}`,
@@ -130,19 +153,7 @@ async function notifyTelegram(lead) {
     lead.context && `Інтерес:\n${lead.context}`,
     lead.message && `Коментар:\n${lead.message}`,
   ].filter(Boolean);
-  try {
-    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text: lines.join('\n') }),
-    });
-    if (!response.ok) {
-      const body = await response.json().catch(() => ({}));
-      console.error(`Telegram notification failed: ${response.status} ${body.description || ''}`);
-    }
-  } catch (error) {
-    console.error('Telegram notification failed:', error.message);
-  }
+  return sendTelegram(lines.join('\n'));
 }
 
 async function handleCreateLead(req, res) {
@@ -171,6 +182,142 @@ async function handleCreateLead(req, res) {
   await appendLead(savedLead);
   notifyTelegram(savedLead);
   sendJson(res, 201, { ok: true, id: savedLead.id });
+}
+
+// Reviews: saved as pending; the owner approves them by a secret link sent to Telegram
+function validateReview(input) {
+  const review = {
+    productId: cleanText(input.productId, 100),
+    name: cleanText(input.name, 60).replace(/\s+/g, ' '),
+    rating: Number(input.rating),
+    text: cleanText(input.text, 2000),
+  };
+  const errors = {};
+  if (!PRODUCTS.has(review.productId)) errors.productId = 'Невідомий товар';
+  if (!Number.isInteger(review.rating) || review.rating < 1 || review.rating > 5) errors.rating = 'Оберіть оцінку від 1 до 5';
+  if (review.name.length < 2) errors.name = 'Вкажіть ім\'я';
+  if (review.text.length < 10) errors.text = 'Напишіть хоча б кілька слів';
+  return { review, errors };
+}
+
+function moderationToken(id) {
+  return crypto.createHmac('sha256', REVIEWS_SECRET).update(`review:${id}`).digest('hex').slice(0, 32);
+}
+
+function isValidModerationToken(id, token) {
+  if (!REVIEWS_SECRET || typeof token !== 'string') return false;
+  const expected = Buffer.from(moderationToken(id));
+  const given = Buffer.from(token);
+  return given.length === expected.length && crypto.timingSafeEqual(given, expected);
+}
+
+const moderationUrl = (id) => `${site.url}/api/reviews/moderate?id=${encodeURIComponent(id)}&token=${moderationToken(id)}`;
+
+function notifyReview(review) {
+  const lines = [
+    `Новий відгук #${review.id}`,
+    `Товар: ${review.productName}`,
+    `Оцінка: ${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)} (${review.rating}/5)`,
+    `Ім'я: ${review.name}`,
+    `Текст:\n${review.text}`,
+    REVIEWS_SECRET ? `Схвалити або відхилити: ${moderationUrl(review.id)}` : 'Щоб схвалити, змініть status на "approved" у data/reviews.json (або задайте REVIEWS_SECRET для посилань)',
+  ];
+  return sendTelegram(lines.join('\n'));
+}
+
+async function handleCreateReview(req, res) {
+  const ip = clientIp(req);
+  let input;
+  try {
+    input = JSON.parse(await readBody(req));
+  } catch {
+    sendJson(res, 400, { error: 'Некоректний запит' });
+    return;
+  }
+  if (cleanText(input.website, 200)) {
+    sendJson(res, 200, { ok: true });
+    return;
+  }
+  const { review, errors } = validateReview(input);
+  if (Object.keys(errors).length > 0) {
+    sendJson(res, 422, { error: 'Перевірте поля форми', fields: errors });
+    return;
+  }
+  if (isRateLimited(ip, recentReviewsByIp, REVIEWS_PER_IP_PER_HOUR)) {
+    sendJson(res, 429, { error: 'Забагато відгуків. Спробуйте пізніше.' });
+    return;
+  }
+  const saved = { id: crypto.randomBytes(6).toString('hex'), createdAt: new Date().toISOString(), status: 'pending', ...review, productName: PRODUCTS.get(review.productId) };
+  await updateReviews((reviews) => reviews.push(saved));
+  notifyReview(saved);
+  sendJson(res, 201, { ok: true });
+}
+
+function sendModerationPage(res, status, title, content) {
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  res.writeHead(status, { 'Content-Type': MIME_TYPES['.html'], 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' });
+  res.end(`<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${esc(title)}</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f1c18}blockquote{margin:16px 0;padding:12px 16px;background:#f4efe6;border-radius:12px;white-space:pre-wrap}button{font:inherit;font-weight:700;padding:10px 20px;border-radius:10px;border:0;cursor:pointer;margin-right:8px}.ok{background:#3d7a4c;color:#fff}.no{background:#b4432f;color:#fff}</style></head>
+<body><h1>${esc(title)}</h1>${content(esc)}</body></html>`);
+}
+
+async function handleModerationPage(req, res, url) {
+  const id = url.searchParams.get('id') || '';
+  const token = url.searchParams.get('token') || '';
+  if (!isValidModerationToken(id, token)) {
+    sendModerationPage(res, 403, 'Посилання недійсне', () => '<p>Перевірте посилання з Telegram.</p>');
+    return;
+  }
+  const review = (await readReviews()).find((r) => r.id === id);
+  if (!review) {
+    sendModerationPage(res, 404, 'Відгук не знайдено', () => '');
+    return;
+  }
+  const labels = { pending: 'чекає перевірки', approved: 'опубліковано', rejected: 'відхилено' };
+  // A GET only shows the review: Telegram opens links for previews, so changes need a button press (POST)
+  sendModerationPage(res, 200, 'Відгук про товар', (esc) => `
+<p><strong>${esc(review.productName)}</strong><br>${esc(review.name)} · ${review.rating}/5 · ${esc(review.createdAt.slice(0, 10))}<br>Статус: <strong>${labels[review.status]}</strong></p>
+<blockquote>${esc(review.text)}</blockquote>
+<form method="post" action="/api/reviews/moderate">
+<input type="hidden" name="id" value="${esc(id)}"><input type="hidden" name="token" value="${esc(token)}">
+<button class="ok" name="action" value="approve">Опублікувати</button><button class="no" name="action" value="reject">Відхилити</button>
+</form>`);
+}
+
+async function handleModerate(req, res) {
+  let form;
+  try {
+    form = new URLSearchParams(await readBody(req));
+  } catch {
+    res.writeHead(400).end();
+    return;
+  }
+  const id = form.get('id') || '';
+  if (!isValidModerationToken(id, form.get('token'))) {
+    sendModerationPage(res, 403, 'Посилання недійсне', () => '');
+    return;
+  }
+  const status = { approve: 'approved', reject: 'rejected' }[form.get('action')];
+  if (!status) {
+    res.writeHead(400).end();
+    return;
+  }
+  const review = await updateReviews((reviews) => {
+    const found = reviews.find((r) => r.id === id);
+    if (found) {
+      found.status = status;
+      found.moderatedAt = new Date().toISOString();
+    }
+    return found;
+  });
+  if (!review) {
+    sendModerationPage(res, 404, 'Відгук не знайдено', () => '');
+    return;
+  }
+  await rebuildProductPage(review.productId);
+  sendModerationPage(res, 200, status === 'approved' ? 'Відгук опубліковано' : 'Відгук відхилено', (esc) => (status === 'approved'
+    ? `<p>Відгук уже на сторінці товару «${esc(review.productName)}». Передумали? Поверніться назад і натисніть «Відхилити».</p>`
+    : '<p>На сайті його не буде. Якщо він був опублікований, його прибрано.</p>'));
 }
 
 async function readFileOrNull(file) {
@@ -256,6 +403,18 @@ const server = http.createServer(async (req, res) => {
       await handleCreateLead(req, res);
       return;
     }
+    if (url.pathname === '/api/reviews' && req.method === 'POST') {
+      await handleCreateReview(req, res);
+      return;
+    }
+    if (url.pathname === '/api/reviews/moderate' && (req.method === 'GET' || req.method === 'HEAD')) {
+      await handleModerationPage(req, res, url);
+      return;
+    }
+    if (url.pathname === '/api/reviews/moderate' && req.method === 'POST') {
+      await handleModerate(req, res);
+      return;
+    }
     if (url.pathname.startsWith('/api/')) {
       sendJson(res, 404, { error: 'Not found' });
       return;
@@ -276,5 +435,6 @@ build().then((pageCount) => {
     console.log(`Світло ON: http://${HOST || 'localhost'}:${PORT} (${pageCount} сторінок)`);
     const telegramReady = Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID);
     console.log(telegramReady ? 'Telegram: заявки надсилаються в чат' : 'Telegram: вимкнено, заявки лише у data/leads.json');
+    if (!REVIEWS_SECRET) console.log('Відгуки: REVIEWS_SECRET не задано, схвалення лише вручну в data/reviews.json');
   });
 });

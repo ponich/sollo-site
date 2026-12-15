@@ -43,7 +43,7 @@
 | Open Graph (`og:title/description/image/url/type/locale`) і Twitter Card | усі сторінки, товари мають `og:type=product` і `product:price:*` |
 | schema.org JSON-LD: `Store`, `WebSite`, `FAQPage`, `ItemList` | головна |
 | `BreadcrumbList`, `ItemList` | категорії |
-| `Product` + `Offer` (ціна в UAH, наявність, стан), `BreadcrumbList` | товари |
+| `Product` + `Offer` (ціна в UAH, наявність, стан, повернення 14 днів за рахунок покупця), категорія Google `CategoryCode`, `review`/`aggregateRating` лише зі схвалених відгуків, `BreadcrumbList`. Товари з ціною за запитом і без відгуків розмітки `Product` не мають | товари |
 | `sitemap.xml` з `lastmod`, `robots.txt` з посиланням на карту і забороною `/api/` | генеруються при збірці |
 | Чисті людські URL, хлібні крихти, внутрішня перелінковка (схожі товари, категорії в меню і футері) | |
 | Продуктивність: статичний HTML, gzip, `srcset` + `loading="lazy"`, `fetchpriority` для hero, шрифти з `display=swap` | |
@@ -94,6 +94,11 @@ git push origin develop
 Сайт відкритий для індексації: сторінки з `index, follow`, `robots.txt` закриває лише `/api/` і вказує на `sitemap.xml`, чернетки не публікуються. Тому в `.env` на сервері немає `SITE_NOINDEX` і `SHOW_DRAFTS`. `SITE_NOINDEX=1` закриває весь сайт від пошуковиків (усі сторінки з `noindex`, `robots.txt` забороняє все), `SHOW_DRAFTS=1` показує чернетки робіт; після зміни `.env` треба перезапустити `sollo-site`.
 
 Сертифікат отримується через перевірку HTTP-01: Cloudflare пропускає `/.well-known/acme-challenge/` на сервер по HTTP. Режим SSL у Cloudflare має бути Full (strict); режим Flexible дасть нескінченну переадресацію.
+
+## Відгуки і сторінка подяки
+
+- **Відгуки** на сторінках товарів зберігаються в `data/reviews.json` (не в git). Новий відгук має статус `pending` і на сайті не видно. У Telegram приходить повідомлення з посиланням: на сторінці за ним кнопки «Опублікувати» і «Відхилити»; після натискання сторінка товару оновлюється одразу. Для посилань у `.env` потрібен `REVIEWS_SECRET` (довгий випадковий рядок). Без нього схвалювати можна вручну: змінити `status` на `approved` у `data/reviews.json` і перезапустити `sollo-site`.
+- **Сторінка подяки** `/dyakuyu/` (noindex, не в sitemap): сюди переходить відвідувач після успішної заявки. Її адреса вказана в Google Ads як сторінка конверсії. Щоб Google Ads рахував конверсії, задайте в `.env` `GOOGLE_ADS_ID=AW-...`: тоді тег Google додається на всі сторінки.
 
 ## Заявки в Telegram
 

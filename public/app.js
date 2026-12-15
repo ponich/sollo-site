@@ -396,6 +396,9 @@ async function submitLead(event) {
     setFormContext('');
     status.className = 'form__status is-ok';
     status.textContent = 'Дякуємо! Ми зв\'яжемося з вами найближчим часом.';
+    // The thank-you page is where Google Ads counts the conversion
+    window.location.assign('/dyakuyu/');
+    return;
   } catch (error) {
     status.className = 'form__status is-error';
     status.textContent = `${error.message}. Або зателефонуйте: ${document.body.dataset.phoneLabel}`;
@@ -409,6 +412,51 @@ function initLeadForm() {
   if (!form) return;
   form.addEventListener('submit', submitLead);
   $('#form-context-clear').addEventListener('click', () => setFormContext(''));
+}
+
+async function submitReview(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const status = $('#review-status');
+  const submitButton = $('button[type="submit"]', form);
+  const data = Object.fromEntries(new FormData(form));
+  data.productId = form.dataset.productId;
+
+  const clientErrors = {};
+  if (!data.rating) clientErrors.rating = 'Оберіть оцінку від 1 до 5';
+  if ((data.name || '').trim().length < 2) clientErrors.name = 'Вкажіть ім\'я';
+  if ((data.text || '').trim().length < 10) clientErrors.text = 'Напишіть хоча б кілька слів';
+  showFieldErrors(form, clientErrors);
+  if (Object.keys(clientErrors).length > 0) return;
+
+  submitButton.disabled = true;
+  status.className = 'form__status';
+  status.textContent = 'Надсилаємо…';
+  try {
+    const response = await fetch('/api/reviews', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const body = await response.json();
+    if (!response.ok) {
+      showFieldErrors(form, body.fields || {});
+      throw new Error(body.error || 'Не вдалося надіслати');
+    }
+    form.reset();
+    status.className = 'form__status is-ok';
+    status.textContent = 'Дякуємо за відгук! Він з\'явиться на сторінці після перевірки.';
+  } catch (error) {
+    status.className = 'form__status is-error';
+    status.textContent = `${error.message}. Спробуйте ще раз пізніше.`;
+  } finally {
+    submitButton.disabled = false;
+  }
+}
+
+function initReviewForm() {
+  const form = $('#review-form');
+  if (form) form.addEventListener('submit', submitReview);
 }
 
 function initProjectFilters() {
@@ -525,4 +573,5 @@ initProjectFilters();
 initLightbox();
 initConsultLinks();
 initLeadForm();
+initReviewForm();
 initBizCalc();

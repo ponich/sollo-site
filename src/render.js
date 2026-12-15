@@ -21,6 +21,8 @@ const SERVICES_PATH = '/posluhy/';
 const OSBB_PATH = '/dlya-osbb/';
 const BUSINESS_PATH = '/dlya-biznesu/';
 const ARTICLES_PATH = '/statti/';
+// Thank-you page after a lead is sent: Google Ads counts a conversion when it loads
+const THANKS_PATH = '/dyakuyu/';
 const projectPath = (project) => `${PROJECTS_PATH}${project.slug}/`;
 const categoryPath = (category) => `/${CATEGORIES[category].slug}/`;
 const productPath = (product) => `${categoryPath(product.category)}${product.slug}/`;
@@ -459,29 +461,73 @@ function breadcrumbSchema(items) {
   };
 }
 
-function productSchema(product) {
+// Google product taxonomy: https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt
+const GOOGLE_TAXONOMY = 'https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt';
+const GOOGLE_CATEGORIES = {
+  inverter: 'Hardware > Power & Electrical Supplies > Power Inverters',
+  lift: 'Hardware > Power & Electrical Supplies > Power Inverters',
+  kit: 'Hardware > Power & Electrical Supplies > Power Inverters',
+  battery: 'Electronics > Electronics Accessories > Power > Batteries',
+};
+
+// 14 days under Ukrainian consumer law, the buyer pays for sending the item back
+const RETURN_POLICY = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: 'UA',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: 14,
+  returnMethod: 'https://schema.org/ReturnByMail',
+  returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+};
+
+const reviewDate = (review) => review.createdAt.slice(0, 10);
+
+function ratingSummary(reviews) {
+  if (!reviews.length) return null;
+  const average = reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
+  return { average: Math.round(average * 10) / 10, count: reviews.length };
+}
+
+// Only approved reviews from real customers reach this function: never add made-up ones
+function productSchema(product, reviews = []) {
+  const summary = ratingSummary(reviews);
   return {
     '@type': 'Product',
     '@id': absoluteUrl(`${productPath(product)}#product`),
     name: product.name,
-    sku: product.id,
-    description: productDescription(product),
     image: [isLocalImage(productPhotoId(product)) ? absoluteUrl(productPhotoId(product)) : unsplashUrl(productPhotoId(product), 1200)],
+    description: productDescription(product),
+    sku: product.id,
     brand: { '@type': 'Brand', name: brandOf(product) },
-    category: CATEGORIES[product.category].h1,
+    category: { '@type': 'CategoryCode', inCodeSet: GOOGLE_TAXONOMY, codeValue: GOOGLE_CATEGORIES[product.category] },
     ...(product.price === null ? {} : {
       offers: {
         '@type': 'Offer',
         url: absoluteUrl(productPath(product)),
-        priceCurrency: 'UAH',
         price: product.price,
+        priceCurrency: 'UAH',
         availability: product.stock === 'in_stock' ? 'https://schema.org/InStock' : 'https://schema.org/BackOrder',
         itemCondition: 'https://schema.org/NewCondition',
+        hasMerchantReturnPolicy: RETURN_POLICY,
         seller: { '@id': storeId() },
       },
     }),
+    ...(summary ? {
+      aggregateRating: { '@type': 'AggregateRating', ratingValue: summary.average, reviewCount: summary.count, bestRating: 5, worstRating: 1 },
+      review: reviews.map((review) => ({
+        '@type': 'Review',
+        author: { '@type': 'Person', name: review.name },
+        datePublished: reviewDate(review),
+        reviewBody: review.text,
+        reviewRating: { '@type': 'Rating', ratingValue: review.rating, bestRating: 5, worstRating: 1 },
+      })),
+    } : {}),
   };
 }
+
+// Google reports a Product without offers, review or aggregateRating as an error,
+// so products with the price on request get no Product markup until they have reviews
+const hasProductMarkup = (product, reviews) => product.price !== null || reviews.length > 0;
 
 function itemListSchema(products) {
   return {
@@ -493,6 +539,14 @@ function itemListSchema(products) {
 function jsonLd(graph) {
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
   return `<script type="application/ld+json">${json}</script>`;
+}
+
+// Google tag (Google Ads), only when GOOGLE_ADS_ID is set in .env
+function googleTag() {
+  if (!site.googleAdsId) return '';
+  const id = esc(site.googleAdsId);
+  return `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');</script>`;
 }
 
 function layout({ title, description, path, body, graph = [], ogType = 'website', ogImage = site.defaultImage, extraMeta = '', noindex = false, assetVersion }) {
@@ -531,6 +585,7 @@ function layout({ title, description, path, body, graph = [], ogType = 'website'
   <link rel="stylesheet" href="/styles.css?v=${assetVersion}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   ${graph.length ? jsonLd(graph) : ''}
+  ${googleTag()}
 </head>
 <body data-phone-label="${esc(site.phoneLabel)}">
   <a class="skip-link" href="#main">Перейти до вмісту</a>
@@ -1154,7 +1209,70 @@ function kitComposition(kit) {
     <p class="pdp__aside-note">Монтаж і налаштування — від ${formatPrice(site.pricing.installation)} для звичайної квартири${kit.phases === 3 ? ', для трифазних систем після огляду' : ''}.</p>`;
 }
 
-function productPage(product, products, projects, assetVersion) {
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"/></svg>';
+
+const ratingLabel = (value) => String(value).replace('.', ',');
+
+function starsHtml(rating) {
+  const full = Math.round(rating);
+  return `<span class="stars" role="img" aria-label="Оцінка ${ratingLabel(rating)} з 5">${[1, 2, 3, 4, 5].map((i) => `<span class="stars__star${i <= full ? ' is-on' : ''}">${STAR}</span>`).join('')}</span>`;
+}
+
+const reviewDateLabel = (review) => new Date(review.createdAt).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Kyiv' });
+
+function plural(n, [one, few, many]) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return one;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
+}
+
+function reviewsSection(product, reviews) {
+  const summary = ratingSummary(reviews);
+  const list = summary
+    ? `<p class="reviews__summary">${starsHtml(summary.average)}<strong>${ratingLabel(summary.average)}</strong> з 5 · ${summary.count} ${plural(summary.count, ['відгук', 'відгуки', 'відгуків'])}</p>
+          <ul class="reviews__list">${reviews.map((review) => `
+            <li class="review">
+              <div class="review__head">${starsHtml(review.rating)}<strong>${esc(review.name)}</strong><time datetime="${reviewDate(review)}">${reviewDateLabel(review)}</time></div>
+              <p>${esc(review.text)}</p>
+            </li>`).join('')}
+          </ul>`
+    : '<p class="reviews__empty">Відгуків про цей товар ще немає. Якщо ви купили його у нас, розкажіть, як він працює: це допоможе іншим з вибором.</p>';
+  return `
+    <section class="reviews" id="reviews">
+      <div class="container reviews__grid">
+        <div>
+          <h2>Відгуки клієнтів</h2>
+          ${list}
+        </div>
+        <form class="form form--review" id="review-form" data-product-id="${esc(product.id)}" novalidate>
+          <h3 class="form__title">Залишити відгук</h3>
+          <fieldset class="field rating-input">
+            <legend>Ваша оцінка</legend>
+            <div class="rating-input__stars">${[5, 4, 3, 2, 1].map((n) => `<input type="radio" id="rating-${n}" name="rating" value="${n}"><label for="rating-${n}" title="${n} з 5">${STAR}<span class="visually-hidden">${n} з 5</span></label>`).join('')}</div>
+            <small class="field__error" data-error-for="rating"></small>
+          </fieldset>
+          <label class="field">
+            <span>Ім'я</span>
+            <input name="name" autocomplete="given-name" required maxlength="60">
+            <small class="field__error" data-error-for="name"></small>
+          </label>
+          <label class="field">
+            <span>Відгук</span>
+            <textarea name="text" rows="4" required maxlength="2000" placeholder="Що підключили, як працює під час відключень, як пройшли доставка і монтаж"></textarea>
+            <small class="field__error" data-error-for="text"></small>
+          </label>
+          <input class="form__trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form__note">Відгук з'явиться на сайті після перевірки. Біля нього покажемо лише ім'я.</p>
+          <button type="submit" class="btn btn--primary btn--block">Надіслати відгук</button>
+          <p class="form__status" id="review-status" role="status"></p>
+        </form>
+      </div>
+    </section>`;
+}
+
+function productPage(product, products, projects, assetVersion, reviews = []) {
   const meta = CATEGORIES[product.category];
   const crumbs = [{ name: 'Головна', path: '/' }, { name: meta.navTitle, path: categoryPath(product.category) }, { name: product.name, path: productPath(product) }];
   const sameGroup = (p) => p.category === product.category && p.id !== product.id && (product.tier ? p.tier === product.tier : true);
@@ -1203,6 +1321,7 @@ function productPage(product, products, projects, assetVersion) {
         </div>
       </div>
     </section>
+    ${reviewsSection(product, reviews)}
     ${related.length ? `
     <section class="related">
       <div class="container">
@@ -1219,7 +1338,7 @@ function productPage(product, products, projects, assetVersion) {
     description: productDescription(product).slice(0, 160),
     path: productPath(product),
     body,
-    graph: [storeSchema(), breadcrumbSchema(crumbs), productSchema(product)],
+    graph: [storeSchema(), breadcrumbSchema(crumbs), ...(hasProductMarkup(product, reviews) ? [productSchema(product, reviews)] : [])],
     ogType: 'product',
     ogImage: productPhotoId(product),
     extraMeta: `${priceMeta}
@@ -1242,6 +1361,22 @@ function notFoundPage(assetVersion) {
       </div>
     </section>`;
   return layout({ title: `Сторінку не знайдено | ${site.name}`, description: 'Сторінку не знайдено.', path: '/404', body, noindex: true, assetVersion });
+}
+
+function thankYouPage(assetVersion) {
+  const body = `
+    <section class="page-head page-head--center">
+      <div class="container">
+        <p class="kicker">Заявку отримано</p>
+        <h1>Дякуємо, заявку отримано, ми зв'яжемося з вами</h1>
+        <p class="section-lead">Інженер передзвонить протягом робочого дня (${esc(site.workingHours)}), уточнить деталі і надішле розрахунок. Якщо питання термінове, телефонуйте: <a href="tel:${site.phone}">${esc(site.phoneLabel)}</a> або пишіть у <a href="https://t.me/${site.telegram}" target="_blank" rel="noopener">Telegram</a>.</p>
+        <div class="page-head__actions">
+          <a class="btn btn--primary" href="/">На головну</a>
+          <a class="btn btn--outline" href="${PROJECTS_PATH}">Наші роботи</a>
+        </div>
+      </div>
+    </section>`;
+  return layout({ title: `Дякуємо, заявку отримано | ${site.name}`, description: "Заявку отримано, ми зв'яжемося з вами.", path: THANKS_PATH, body, noindex: true, assetVersion });
 }
 
 const PROJECT_TYPES = { apartment: 'Квартира', house: 'Приватний будинок', business: 'Бізнес', lift: 'Ліфт ОСББ' };
@@ -1424,7 +1559,8 @@ function projectSchema(project) {
     publisher: { '@id': storeId() },
     mainEntityOfPage: absoluteUrl(projectPath(project)),
     contentLocation: { '@type': 'Place', name: project.city },
-    about: project.equipment.map((item) => (item.product.custom ? { '@type': 'Product', name: item.product.name } : { '@type': 'Product', name: item.product.name, url: absoluteUrl(productPath(item.product)) })),
+    // Plain Thing, not Product: Google reports a Product without offers as an error
+    about: project.equipment.map((item) => (item.product.custom ? { '@type': 'Thing', name: item.product.name } : { '@type': 'Thing', name: item.product.name, url: absoluteUrl(productPath(item.product)) })),
   };
 }
 
@@ -1510,4 +1646,4 @@ function projectPage(project, projects, assetVersion) {
 
 const extraPages = require('./extra-pages')({ picture, layout, breadcrumbs, breadcrumbSchema, storeSchema, storeId, contactSection, formatPrice, formatNumber, esc, categoryPath, productPath, site, absoluteUrl });
 
-module.exports = { extraPages, servicesPage, SERVICES_PATH, prepareProjects, projectsListPage, projectPage, projectPath, PROJECTS_PATH, prepareCatalog, homePage, categoryPage, productPage, notFoundPage, categoryPath, productPath, absoluteUrl, CATEGORIES };
+module.exports = { thankYouPage, THANKS_PATH, extraPages, servicesPage, SERVICES_PATH, prepareProjects, projectsListPage, projectPage, projectPath, PROJECTS_PATH, prepareCatalog, homePage, categoryPage, productPage, notFoundPage, categoryPath, productPath, absoluteUrl, CATEGORIES };

@@ -1,6 +1,7 @@
 node_modules/
 dist/
 data/leads.json
+data/reviews.json
 .env
 INFO.md
 research/

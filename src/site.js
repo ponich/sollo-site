@@ -5,6 +5,8 @@ const url = (process.env.SITE_URL || `http://localhost:${port}`).replace(/\/+$/,
 module.exports = {
   url,
   noindexAll: process.env.SITE_NOINDEX === '1',
+  // Google tag for Google Ads conversions (AW-XXXXXXXXX); empty: no tag on the pages
+  googleAdsId: (process.env.GOOGLE_ADS_ID || '').trim(),
   showDrafts:process.env.SHOW_DRAFTS ? process.env.SHOW_DRAFTS === '1' : /\/\/(localhost|127\.0\.0\.1)\b/.test(url),
   name: 'Світло ON',
   legalName: 'Світло ON',
