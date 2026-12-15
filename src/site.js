@@ -6,7 +6,8 @@ module.exports = {
   url,
   noindexAll: process.env.SITE_NOINDEX === '1',
   // Google tag for Google Ads conversions (AW-XXXXXXXXX); empty: no tag on the pages
-  googleAdsId: (process.env.GOOGLE_ADS_ID || '').trim(),
+  // Google Ads tag ID is public (it is in every page's HTML), so it can live in the code; .env can override it
+  googleAdsId: (process.env.GOOGLE_ADS_ID || 'AW-18636739531').trim(),
   showDrafts:process.env.SHOW_DRAFTS ? process.env.SHOW_DRAFTS === '1' : /\/\/(localhost|127\.0\.0\.1)\b/.test(url),
   name: 'Світло ON',
   legalName: 'Світло ON',
