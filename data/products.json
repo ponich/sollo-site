@@ -1,15 +1,106 @@
 [
   {
+    "id": "kit-start-growatt",
+    "slug": "komplekt-start-growatt",
+    "category": "kit",
+    "name": "Комплект «Старт Growatt»",
+    "tagline": "Growatt 6 кВт і 5 кВт·год: холодильник, світло й інтернет на все відключення",
+    "image": "/products/kit-start-growatt.png",
+    "components": [
+      {
+        "id": "growatt-spf6000-es-plus",
+        "qty": 1
+      },
+      {
+        "id": "lvtopsun-lvts-512100-g3",
+        "qty": 1
+      }
+    ],
+    "mountingKit": "single",
+    "turnkeyPrice": 87100,
+    "stock": "in_stock",
+    "features": [
+      "Близько 14,5 години на холодильник, світло й роутер",
+      "Перемикання близько 10 мс",
+      "Щиток, монтаж і доставка вже в ціні"
+    ]
+  },
+  {
+    "id": "kit-start",
+    "slug": "komplekt-start",
+    "category": "kit",
+    "name": "Комплект «Старт»",
+    "tagline": "Найдешевший вхід у резервне живлення: 6 кВт і 5 кВт·год",
+    "image": "/products/kit-start.png",
+    "components": [
+      {
+        "id": "lvtopsun-lvts-6kw-hyd",
+        "qty": 1
+      },
+      {
+        "id": "lvtopsun-lvts-512100-g3",
+        "qty": 1
+      }
+    ],
+    "mountingKit": "single",
+    "turnkeyPrice": 76970,
+    "stock": "on_order",
+    "features": [
+      "Холодильник, світло, роутер і зарядки — близько 14 годин",
+      "Щиток, монтаж і доставка вже в ціні",
+      "Для квартири з однофазним вводом"
+    ]
+  },
+  {
+    "id": "kit-baza",
+    "slug": "komplekt-baza",
+    "category": "kit",
+    "name": "Комплект «База»",
+    "tagline": "Growatt 6 кВт і 10 кВт·год — понад добу базового споживання",
+    "image": "/products/kit-baza.png",
+    "components": [
+      {
+        "id": "growatt-spf6000-es-plus",
+        "qty": 1
+      },
+      {
+        "id": "lvtopsun-lvts-512200-g3",
+        "qty": 1
+      }
+    ],
+    "mountingKit": "single",
+    "turnkeyPrice": 115210,
+    "stock": "in_stock",
+    "features": [
+      "Понад добу на холодильник, світло й роутер",
+      "Перемикання близько 10 мс",
+      "Щиток, монтаж і доставка вже в ціні"
+    ]
+  },
+  {
     "id": "kit-apartment",
     "slug": "komplekt-kvartyra",
     "category": "kit",
     "name": "Комплект «Квартира»",
     "tagline": "6 кВт і 5,12 кВт·год: холодильник, роутер, світло, техніка, нічний тариф",
     "image": "/products/kit-apartment.png",
-    "components": [{ "id": "deye-sun-6k-sg05lp1", "qty": 1 }, { "id": "ecosolex-rs-r51100a", "qty": 1 }],
+    "components": [
+      {
+        "id": "deye-sun-6k-sg05lp1",
+        "qty": 1
+      },
+      {
+        "id": "ecosolex-rs-r51100a",
+        "qty": 1
+      }
+    ],
     "mountingKit": "single",
     "stock": "on_order",
-    "features": ["6 кВт закривають потреби звичайної квартири з запасом", "Заряд від мережі за розкладом: економія з двозонним лічильником", "Можна додати сонячні панелі до 12 кВт"]
+    "features": [
+      "6 кВт закривають потреби звичайної квартири з запасом",
+      "Заряд від мережі за розкладом: економія з двозонним лічильником",
+      "Можна додати сонячні панелі до 12 кВт"
+    ]
   },
   {
     "id": "kit-economy",
@@ -18,10 +109,23 @@
     "name": "Комплект «Економ»",
     "tagline": "Найдоступніший спосіб пережити відключення в квартирі",
     "image": "/products/kit-economy.png",
-    "components": [{ "id": "stif-energy-h6500w-48v", "qty": 1 }, { "id": "ecosolex-rs-r51100a", "qty": 1 }],
+    "components": [
+      {
+        "id": "stif-energy-h6500w-48v",
+        "qty": 1
+      },
+      {
+        "id": "ecosolex-rs-r51100a",
+        "qty": 1
+      }
+    ],
     "mountingKit": "single",
     "stock": "in_stock",
-    "features": ["6,5 кВт, перемикання 10 мс", "Простий інвертор без підтримки двозонного лічильника", "Два виходи AC: можна розділити навантаження"]
+    "features": [
+      "6,5 кВт, перемикання 10 мс",
+      "Простий інвертор без підтримки двозонного лічильника",
+      "Два виходи AC: можна розділити навантаження"
+    ]
   },
   {
     "id": "kit-house",
@@ -30,10 +134,23 @@
     "name": "Комплект «Будинок»",
     "tagline": "Котел, насос, холодильник, техніка на всю ніч і готовність до сонячних панелей",
     "image": "/products/kit-house.png",
-    "components": [{ "id": "deye-sun-6k-sg05lp1", "qty": 1 }, { "id": "ecosolex-rs-r51100a", "qty": 2 }],
+    "components": [
+      {
+        "id": "deye-sun-6k-sg05lp1",
+        "qty": 1
+      },
+      {
+        "id": "ecosolex-rs-r51100a",
+        "qty": 2
+      }
+    ],
     "mountingKit": "single",
     "stock": "on_order",
-    "features": ["Для будинку до 100 м²: 10,24 кВт·год тримають його цілу ніч", "Підключення генератора для довгих відключень", "Моніторинг зі смартфона"]
+    "features": [
+      "Для будинку до 100 м²: 10,24 кВт·год тримають його цілу ніч",
+      "Підключення генератора для довгих відключень",
+      "Моніторинг зі смартфона"
+    ]
   },
   {
     "id": "kit-lift",
@@ -42,11 +159,24 @@
     "name": "Комплект «Ліфт ОСББ»",
     "tagline": "20 кВт і 32 кВт·год (2 × 16): резервне живлення ліфта з інверторним двигуном, 3 фази",
     "image": "/products/kit-lift.png",
-    "components": [{ "id": "deye-sun-20k-sg05lp3", "qty": 1 }, { "id": "deye-se-f16-l", "qty": 2 }],
+    "components": [
+      {
+        "id": "deye-sun-20k-sg05lp3",
+        "qty": 1
+      },
+      {
+        "id": "deye-se-f16-l",
+        "qty": 2
+      }
+    ],
     "mountingKit": "three",
     "stock": "on_order",
     "priceFrom": true,
-    "features": ["Ліфт не зупиняється між поверхами під час відключення", "Комутація на контакторах Schneider, контроль фаз", "Конфігурацію підтверджує інженер після огляду ліфта"]
+    "features": [
+      "Ліфт не зупиняється між поверхами під час відключення",
+      "Комутація на контакторах Schneider, контроль фаз",
+      "Конфігурацію підтверджує інженер після огляду ліфта"
+    ]
   },
   {
     "id": "deye-sun-6k-sg05lp1",
@@ -70,7 +200,12 @@
     "price": 51450,
     "stock": "on_order",
     "warrantyYears": null,
-    "features": ["Пікова потужність 12 кВт: запуск насосів і холодильника", "Підключення генератора", "Wi-Fi, LAN, Bluetooth, 4G", "Паралельна робота до 16 інверторів"],
+    "features": [
+      "Пікова потужність 12 кВт: запуск насосів і холодильника",
+      "Підключення генератора",
+      "Wi-Fi, LAN, Bluetooth, 4G",
+      "Паралельна робота до 16 інверторів"
+    ],
     "sourceUrl": "https://prom.ua/ua/m-2045643619082087222-gibridnyj-invertor-deye.html"
   },
   {
@@ -94,7 +229,12 @@
     "price": 43575,
     "stock": "on_order",
     "warrantyYears": null,
-    "features": ["Перемикання на батарею менше 4 мс", "200% пікової потужності протягом 10 с", "Сумісність з генератором", "Корпус із захистом IP66"],
+    "features": [
+      "Перемикання на батарею менше 4 мс",
+      "200% пікової потужності протягом 10 с",
+      "Сумісність з генератором",
+      "Корпус із захистом IP66"
+    ],
     "sourceUrl": "https://oc.com.ua/ru/hibrydnyi-invertor-solis-s6-eh1p6k-l-plus-6kw-48v-2-mppt-wi-fi-220v-odnofaznyi/"
   },
   {
@@ -116,11 +256,16 @@
     "switchoverMs": 10,
     "generator": true,
     "parallel": 6,
-    "price": 41999,
+    "price": 38460,
     "stock": "in_stock",
     "warrantyYears": 5,
-    "features": ["Перемикання близько 10 мс", "Заряд від генератора", "Smart Load: керування навантаженням", "Захист IP65"],
-    "sourceUrl": "https://hotline.ua/ua/dacha_sad-invertory-dlya-solnechnyh-batarej/growatt-spm-6000-tl-hu/"
+    "features": [
+      "Перемикання близько 10 мс",
+      "Заряд від генератора",
+      "Smart Load: керування навантаженням",
+      "Захист IP65"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/growatt-spm-6000tl-hu"
   },
   {
     "id": "deye-sun-5k-sg06lp1",
@@ -143,7 +288,12 @@
     "price": null,
     "stock": "on_order",
     "warrantyYears": null,
-    "features": ["Програмований заряд і розряд за розкладом", "Підключення генератора", "Wi-Fi, CAN, RS485", "Захист IP65"],
+    "features": [
+      "Програмований заряд і розряд за розкладом",
+      "Підключення генератора",
+      "Wi-Fi, CAN, RS485",
+      "Захист IP65"
+    ],
     "sourceUrl": "https://www.nkon.nl/ua/sun-5k-sg06lp1-eu-bm2.html"
   },
   {
@@ -165,7 +315,12 @@
     "price": null,
     "stock": "on_order",
     "warrantyYears": null,
-    "features": ["Серія IVGM: саме її рекомендуємо з лінійки Felicity", "Струм заряду батареї до 190 А", "2 MPPT по 2 стрінги", "Захист IP65"],
+    "features": [
+      "Серія IVGM: саме її рекомендуємо з лінійки Felicity",
+      "Струм заряду батареї до 190 А",
+      "2 MPPT по 2 стрінги",
+      "Захист IP65"
+    ],
     "sourceUrl": "https://www.nkon.nl/ru/ivgm8klp1g1-hybrid-8kw.html"
   },
   {
@@ -185,7 +340,11 @@
     "price": 17840,
     "stock": "in_stock",
     "warrantyYears": null,
-    "features": ["Чиста синусоїда", "Режим ДБЖ", "Вбудований MPPT для сонячних панелей"],
+    "features": [
+      "Чиста синусоїда",
+      "Режим ДБЖ",
+      "Вбудований MPPT для сонячних панелей"
+    ],
     "sourceUrl": "https://pheenecs.com.ua/invertory-akb-komplekty-zhyvlennia/invertory/hibrydnyi-soniachnyi-invertor-powmr-6-5-kvt-48-v/"
   },
   {
@@ -209,7 +368,12 @@
     "price": 18575,
     "stock": "in_stock",
     "warrantyYears": null,
-    "features": ["Перемикання 10 мс", "Два виходи AC", "Заряд від мережі до 120 А", "Wi-Fi модуль опційно"],
+    "features": [
+      "Перемикання 10 мс",
+      "Два виходи AC",
+      "Заряд від мережі до 120 А",
+      "Wi-Fi модуль опційно"
+    ],
     "sourceUrl": "https://pragmat.com.ua/potuzhnij-gibridnij-invertor-stif-energy-h6500w-48v-65-kvt-48-v-mppt-9000-vt-2-ac-vihodi"
   },
   {
@@ -233,7 +397,12 @@
     "price": 20081,
     "stock": "in_stock",
     "warrantyYears": null,
-    "features": ["Перемикання 10 мс", "Заряд від мережі до 120 А", "RS232, RS485, USB", "Wi-Fi модуль опційно"],
+    "features": [
+      "Перемикання 10 мс",
+      "Заряд від мережі до 120 А",
+      "RS232, RS485, USB",
+      "Wi-Fi модуль опційно"
+    ],
     "sourceUrl": "https://tactic-shop.in.ua/hibrydnyi-soniachnyi-invertor-powerlux-pw-6.5kw-48v-6500-vt-mppt-48v/"
   },
   {
@@ -256,7 +425,12 @@
     "price": 25199,
     "stock": "in_stock",
     "warrantyYears": 1,
-    "features": ["Може працювати від панелей без батареї", "Вбудований Wi-Fi", "Заряд від панелей до 120 А", "USB, RS485, CAN"],
+    "features": [
+      "Може працювати від панелей без батареї",
+      "Вбудований Wi-Fi",
+      "Заряд від панелей до 120 А",
+      "USB, RS485, CAN"
+    ],
     "sourceUrl": "https://ultrasolar.com.ua/sonyachni-invertory/invertory-must/avtonomnii-invertor-must-pv19-6248exp"
   },
   {
@@ -279,7 +453,11 @@
     "price": 26984,
     "stock": "in_stock",
     "warrantyYears": null,
-    "features": ["Вбудований Wi-Fi", "Заряд від мережі або генератора", "Паралельно до 12 інверторів"],
+    "features": [
+      "Вбудований Wi-Fi",
+      "Заряд від мережі або генератора",
+      "Паралельно до 12 інверторів"
+    ],
     "sourceUrl": "https://velotrend.com.ua/ua/p3261449420-gibridnyj-invertor-6kvt.html"
   },
   {
@@ -296,7 +474,11 @@
     "price": 40893,
     "stock": "in_stock",
     "warrantyYears": null,
-    "features": ["LiFePO4 51,2 В 100 А·год", "Струм заряду до 100 А", "6 000 циклів"],
+    "features": [
+      "LiFePO4 51,2 В 100 А·год",
+      "Струм заряду до 100 А",
+      "6 000 циклів"
+    ],
     "sourceUrl": "https://brain.com.ua/ukr/Batareya_LiFePo4_Ecosolex_LV_512V_100Ah_512kWh_RS-R51100A-p1361789.html"
   },
   {
@@ -313,7 +495,12 @@
     "price": 45893,
     "stock": "in_stock",
     "warrantyYears": null,
-    "features": ["LiFePO4 51,2 В 100 А·год", "CAN, RS485, RS232", "Сумісна з MUST та іншими виробниками", "Паралельне підключення"],
+    "features": [
+      "LiFePO4 51,2 В 100 А·год",
+      "CAN, RS485, RS232",
+      "Сумісна з MUST та іншими виробниками",
+      "Паралельне підключення"
+    ],
     "sourceUrl": "https://evrotorg.com.ua/ua/p3100998302-akkumulyator-lifepo4-must.html"
   },
   {
@@ -330,7 +517,11 @@
     "price": null,
     "stock": "on_order",
     "warrantyYears": null,
-    "features": ["Повна сумісність з Deye по CAN", "Паралельно до 64 батарей", "Робоча температура −20…55 °C"],
+    "features": [
+      "Повна сумісність з Deye по CAN",
+      "Паралельно до 64 батарей",
+      "Робоча температура −20…55 °C"
+    ],
     "sourceUrl": "https://www.nkon.nl/ru/thuisbatterij/merken/deye/deye-se-g5-1pro-b-51-2v-5-12kwh.html"
   },
   {
@@ -347,7 +538,11 @@
     "price": null,
     "stock": "on_order",
     "warrantyYears": null,
-    "features": ["CAN, RS485, Bluetooth, Wi-Fi", "Паралельно до 32 батарей", "Робоча температура −20…55 °C"],
+    "features": [
+      "CAN, RS485, Bluetooth, Wi-Fi",
+      "Паралельно до 32 батарей",
+      "Робоча температура −20…55 °C"
+    ],
     "sourceUrl": "https://www.nkon.nl/ua/thuisbatterij/merken/deye/deye-se-f5-pro-c-51-2v-5-12kwh-thuisbatterij.html"
   },
   {
@@ -365,7 +560,11 @@
     "price": null,
     "stock": "on_order",
     "warrantyYears": null,
-    "features": ["Понад 6 000 циклів", "Глибина розряду 92%", "Паралельно до 48 батарей (240 кВт·год)"],
+    "features": [
+      "Понад 6 000 циклів",
+      "Глибина розряду 92%",
+      "Паралельно до 48 батарей (240 кВт·год)"
+    ],
     "sourceUrl": "https://www.nkon.nl/ru/thuisbatterij/merken/hope-5-0lw-b1-51-2v-5-12kwh.html"
   },
   {
@@ -381,7 +580,11 @@
     "price": 93624,
     "stock": "on_order",
     "warrantyYears": 5,
-    "features": ["LiFePO4 51,2 В 314 А·год", "Понад 6 000 циклів", "Паралельне підключення для більшої ємності"],
+    "features": [
+      "LiFePO4 51,2 В 314 А·год",
+      "Понад 6 000 циклів",
+      "Паралельне підключення для більшої ємності"
+    ],
     "sourceUrl": "https://220volt.com.ua/ua/akkumulyatornaya_batareya_deye_se_f16_l_lifepo4_512v_314ah_160_kwh/"
   },
   {
@@ -404,7 +607,12 @@
     "price": 124723,
     "stock": "in_stock",
     "warrantyYears": 5,
-    "features": ["Для ліфтів з інверторними двигунами", "Заряд за розкладом: 6 часових періодів", "Несиметричне навантаження до 50% на фазу", "Паралельно до 10 інверторів"],
+    "features": [
+      "Для ліфтів з інверторними двигунами",
+      "Заряд за розкладом: 6 часових періодів",
+      "Несиметричне навантаження до 50% на фазу",
+      "Паралельно до 10 інверторів"
+    ],
     "sourceUrl": "https://solar-energy.com.ua/invertory/gibridnye/gibridnyj-invertor-sun-20k-sg05lp3-eu-sm2-deye-wifi-20-kw-3.html/"
   },
   {
@@ -427,7 +635,12 @@
     "price": 118335,
     "stock": "in_stock",
     "warrantyYears": 3,
-    "features": ["Для ліфтів з інверторними двигунами", "Режим заряду за розкладом", "Подвійна пікова потужність 10 с", "Паралельно до 10 інверторів"],
+    "features": [
+      "Для ліфтів з інверторними двигунами",
+      "Режим заряду за розкладом",
+      "Подвійна пікова потужність 10 с",
+      "Паралельно до 10 інверторів"
+    ],
     "sourceUrl": "https://shop.sonnen.com.ua/invertory/felicity-ivgm20klp3g1/"
   },
   {
@@ -451,7 +664,12 @@
     "price": null,
     "stock": "on_order",
     "warrantyYears": null,
-    "features": ["Перемикання до 10 мс", "Перевантаження 1,5× протягом 5 хв", "Заряд за розкладом: до 8 періодів", "Захист IP66"],
+    "features": [
+      "Перемикання до 10 мс",
+      "Перевантаження 1,5× протягом 5 хв",
+      "Заряд за розкладом: до 8 періодів",
+      "Захист IP66"
+    ],
     "sourceUrl": "https://luxpowertek.com/trip2-lb-3p-5-20k/"
   },
   {
@@ -473,7 +691,12 @@
     "price": 140070,
     "stock": "in_stock",
     "warrantyYears": 5,
-    "features": ["Для старих ліфтів з двошвидкісними двигунами", "Два входи для батарейних збірок", "Підключення генератора", "Паралельно до 10 інверторів"],
+    "features": [
+      "Для старих ліфтів з двошвидкісними двигунами",
+      "Два входи для батарейних збірок",
+      "Підключення генератора",
+      "Паралельно до 10 інверторів"
+    ],
     "sourceUrl": "https://solar-energy.com.ua/invertory/gibridnye/gibridnyj-invertor-sun-30k-sg01hp3-eu-bm3.html/"
   },
   {
@@ -494,7 +717,11 @@
     "price": 158274,
     "stock": "in_stock",
     "warrantyYears": 2,
-    "features": ["Пікова потужність 55 кВт для пуску двигуна ліфта", "Два входи для батарейних збірок", "RS485, CAN, Wi-Fi опційно"],
+    "features": [
+      "Пікова потужність 55 кВт для пуску двигуна ліфта",
+      "Два входи для батарейних збірок",
+      "RS485, CAN, Wi-Fi опційно"
+    ],
     "sourceUrl": "https://smartus.in.ua/hibrydnyi-invertor-tryfaznyi-nyzkovoltnyi-felicity-ivgm30khp3g2-33kw160-800v-mppt150-850v-36a-2-hyparallel-940x585x340mm-87kg/"
   },
   {
@@ -514,7 +741,622 @@
     "price": 126551,
     "stock": "in_stock",
     "warrantyYears": null,
-    "features": ["Для старих ліфтів з двошвидкісними двигунами", "Батарейна збірка від 600 В, тобто 14 батарей", "Сумісний з батареями Growatt APX HV", "Захист IP66"],
+    "features": [
+      "Для старих ліфтів з двошвидкісними двигунами",
+      "Батарейна збірка від 600 В, тобто 14 батарей",
+      "Сумісний з батареями Growatt APX HV",
+      "Захист IP66"
+    ],
     "sourceUrl": "https://breen.com.ua/invertory-growatt/1173/1333/"
+  },
+  {
+    "id": "lvtopsun-lvts-6kw-hyd",
+    "image": "/products/lvtopsun-lvts-6kw-hyd.webp",
+    "slug": "lvtopsun-lvts-6kw-hyd",
+    "category": "inverter",
+    "tier": "budget",
+    "twoZone": false,
+    "brand": "LVTopSun",
+    "name": "LVTopSun LVTS-6KW-HYD",
+    "tagline": "Найдоступніший гібрид на 6 кВт для квартири",
+    "powerKw": 6,
+    "phases": 1,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 7800,
+    "mppt": 1,
+    "parallel": 9,
+    "price": 16990,
+    "stock": "on_order",
+    "warrantyYears": 2,
+    "features": [
+      "Два виходи змінного струму",
+      "Паралельно до 9 інверторів",
+      "Акумулятор 48 В",
+      "Монтаж у сухому приміщенні (IP20)"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/lvtopsun-lvts-6kw-hyd"
+  },
+  {
+    "id": "growatt-spf6000-es-plus",
+    "image": "/products/growatt-spf6000-es-plus.webp",
+    "slug": "growatt-spf6000-es-plus",
+    "category": "inverter",
+    "tier": "budget",
+    "twoZone": false,
+    "brand": "Growatt",
+    "name": "Growatt SPF6000 ES PLUS",
+    "tagline": "6 кВт, найдоступніший однофазний Growatt",
+    "powerKw": 6,
+    "phases": 1,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 8000,
+    "mppt": 2,
+    "switchoverMs": 10,
+    "parallel": 6,
+    "price": 27120,
+    "stock": "in_stock",
+    "warrantyYears": 2,
+    "features": [
+      "Перемикання близько 10 мс",
+      "Два виходи: другий для керованого навантаження",
+      "Паралельно до 6 інверторів",
+      "Панелі працюють замість мережі, а не разом з нею"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/growatt-spf6000-es-plus"
+  },
+  {
+    "id": "lvtopsun-lvts-12kw-hyd",
+    "image": "/products/lvtopsun-lvts-12kw-hyd.webp",
+    "slug": "lvtopsun-lvts-12kw-hyd",
+    "category": "inverter",
+    "tier": "budget",
+    "twoZone": false,
+    "brand": "LVTopSun",
+    "name": "LVTopSun LVTS-12KW-HYD",
+    "tagline": "12 кВт на одній фазі для великого будинку",
+    "powerKw": 12,
+    "phases": 1,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 24000,
+    "mppt": 2,
+    "switchoverMs": 4,
+    "generator": true,
+    "parallel": 9,
+    "price": 32670,
+    "stock": "in_stock",
+    "warrantyYears": 2,
+    "features": [
+      "Перемикання 4 мс",
+      "Окремий вхід для генератора",
+      "Короткочасно до 24 кВА",
+      "Два виходи змінного струму"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/lvtopsun-lvts-12kw-hyd"
+  },
+  {
+    "id": "growatt-spe-6000tl-hvm-g2",
+    "image": "/products/growatt-spe-6000tl-hvm-g2.webp",
+    "slug": "growatt-spe-6000tl-hvm-g2",
+    "category": "inverter",
+    "tier": "recommended",
+    "twoZone": true,
+    "brand": "Growatt",
+    "name": "Growatt SPE 6000TL HVM-G2",
+    "tagline": "6 кВт, друге покоління, для квартири",
+    "powerKw": 6,
+    "phases": 1,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 8000,
+    "mppt": 2,
+    "price": 33250,
+    "stock": "on_order",
+    "warrantyYears": 5,
+    "features": [
+      "Два MPPT для панелей на різних схилах",
+      "Моніторинг через Wi-Fi або 4G",
+      "Акумулятор 48 В",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/growatt-spe-6000tl-hvm-g2"
+  },
+  {
+    "id": "growatt-spe-8000-es",
+    "image": "/products/growatt-spe-8000-es.webp",
+    "slug": "growatt-spe-8000-es",
+    "category": "inverter",
+    "tier": "recommended",
+    "twoZone": true,
+    "brand": "Growatt",
+    "name": "Growatt SPE 8000 ES",
+    "tagline": "8 кВт для будинку з однофазним вводом",
+    "powerKw": 8,
+    "phases": 1,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 10000,
+    "mppt": 2,
+    "switchoverMs": 20,
+    "price": 49670,
+    "stock": "on_order",
+    "warrantyYears": 5,
+    "features": [
+      "Резерв на повну потужність 8 кВт",
+      "Сонячні панелі до 10 кВт",
+      "Моніторинг через Wi-Fi або 4G",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/growatt-spe-8000-es"
+  },
+  {
+    "id": "growatt-spe-10000-es",
+    "image": "/products/growatt-spe-10000-es.webp",
+    "slug": "growatt-spe-10000-es",
+    "category": "inverter",
+    "tier": "recommended",
+    "twoZone": true,
+    "brand": "Growatt",
+    "name": "Growatt SPE 10000 ES",
+    "tagline": "10 кВт для будинку з електроопаленням",
+    "powerKw": 10,
+    "phases": 1,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 12500,
+    "mppt": 2,
+    "switchoverMs": 20,
+    "price": 54050,
+    "stock": "in_stock",
+    "warrantyYears": 5,
+    "features": [
+      "Резерв на повну потужність 10 кВт",
+      "Перемикання менше 20 мс",
+      "Сонячні панелі до 12,5 кВт",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/growatt-spe-10000-es"
+  },
+  {
+    "id": "growatt-spe-12000-es",
+    "image": "/products/growatt-spe-12000-es.webp",
+    "slug": "growatt-spe-12000-es",
+    "category": "inverter",
+    "tier": "recommended",
+    "twoZone": true,
+    "brand": "Growatt",
+    "name": "Growatt SPE 12000 ES",
+    "tagline": "12 кВт на одній фазі для великого навантаження",
+    "powerKw": 12,
+    "phases": 1,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 15000,
+    "mppt": 2,
+    "switchoverMs": 20,
+    "price": 60130,
+    "stock": "in_stock",
+    "warrantyYears": 5,
+    "features": [
+      "Резерв на повну потужність 12 кВт",
+      "Сонячні панелі до 15 кВт",
+      "Моніторинг через Wi-Fi або 4G",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/growatt-spe-12000-es"
+  },
+  {
+    "id": "growatt-spm-8000tl-hu",
+    "image": "/products/growatt-spm-8000tl-hu.webp",
+    "slug": "growatt-spm-8000tl-hu",
+    "category": "inverter",
+    "tier": "recommended",
+    "twoZone": true,
+    "brand": "Growatt",
+    "name": "Growatt SPM 8000TL-HU",
+    "tagline": "8 кВт, три MPPT для складного даху",
+    "powerKw": 8,
+    "phases": 1,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 16000,
+    "mppt": 3,
+    "switchoverMs": 10,
+    "generator": true,
+    "parallel": 6,
+    "price": 58700,
+    "stock": "in_stock",
+    "warrantyYears": 5,
+    "features": [
+      "Три MPPT для панелей у різних напрямках",
+      "Паралельно до 6, можна зібрати трифазну систему",
+      "Захист IP65",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/growatt-spm-8000tl-hu"
+  },
+  {
+    "id": "growatt-spm-10000tl-hu",
+    "image": "/products/growatt-spm-10000tl-hu.webp",
+    "slug": "growatt-spm-10000tl-hu",
+    "category": "inverter",
+    "tier": "recommended",
+    "twoZone": true,
+    "brand": "Growatt",
+    "name": "Growatt SPM 10000TL-HU",
+    "tagline": "10 кВт для будинку з великим споживанням",
+    "powerKw": 10,
+    "phases": 1,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 20000,
+    "mppt": 3,
+    "switchoverMs": 10,
+    "generator": true,
+    "parallel": 6,
+    "price": 67130,
+    "stock": "in_stock",
+    "warrantyYears": 5,
+    "features": [
+      "Сонячні панелі до 20 кВт",
+      "Три MPPT",
+      "Захист IP65",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/growatt-spm-10000tl-hu"
+  },
+  {
+    "id": "growatt-wit-8k-hu",
+    "image": "/products/growatt-wit-8k-hu.webp",
+    "slug": "growatt-wit-8k-hu",
+    "category": "inverter",
+    "tier": "recommended",
+    "twoZone": true,
+    "brand": "Growatt",
+    "name": "Growatt WIT 8K-HU",
+    "tagline": "8 кВт, 3 фази, для будинку",
+    "powerKw": 8,
+    "phases": 3,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 12800,
+    "mppt": 1,
+    "switchoverMs": 10,
+    "generator": true,
+    "parallel": 6,
+    "price": 65430,
+    "stock": "in_stock",
+    "warrantyYears": 5,
+    "features": [
+      "Резерв на всі три фази",
+      "Запуск від батареї без мережі",
+      "Паралельно до 6 інверторів",
+      "Захист IP66, гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/growatt-wit-8k-hu"
+  },
+  {
+    "id": "growatt-wit-12k-hu",
+    "image": "/products/growatt-wit-12k-hu.webp",
+    "slug": "growatt-wit-12k-hu",
+    "category": "inverter",
+    "tier": "recommended",
+    "twoZone": true,
+    "brand": "Growatt",
+    "name": "Growatt WIT 12K-HU",
+    "tagline": "12 кВт, 3 фази, для будинку 100–150 м²",
+    "powerKw": 12,
+    "phases": 3,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 19200,
+    "mppt": 2,
+    "switchoverMs": 10,
+    "generator": true,
+    "price": 73680,
+    "stock": "on_order",
+    "warrantyYears": 5,
+    "features": [
+      "Резерв 12 кВт на трьох фазах",
+      "Короткочасно вдвічі більше номіналу",
+      "Запуск від батареї без мережі",
+      "Захист IP66, гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/growatt-wit-12k-hu"
+  },
+  {
+    "id": "growatt-wit-15k-hu",
+    "image": "/products/growatt-wit-15k-hu.webp",
+    "slug": "growatt-wit-15k-hu",
+    "category": "inverter",
+    "tier": "recommended",
+    "twoZone": true,
+    "brand": "Growatt",
+    "name": "Growatt WIT 15K-HU",
+    "tagline": "15 кВт, 3 фази, для котеджу, офісу чи СТО",
+    "powerKw": 15,
+    "phases": 3,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 24000,
+    "mppt": 2,
+    "switchoverMs": 10,
+    "generator": true,
+    "price": 82820,
+    "stock": "on_order",
+    "warrantyYears": 5,
+    "features": [
+      "Резерв 15 кВт на трьох фазах",
+      "Запас на пуск двигунів і компресорів",
+      "Сонячні панелі до 24 кВт",
+      "Захист IP66, гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/growatt-wit-15k-hu"
+  },
+  {
+    "id": "growatt-wit-18k-hu",
+    "image": "/products/growatt-wit-18k-hu.webp",
+    "slug": "growatt-wit-18k-hu",
+    "category": "inverter",
+    "tier": "recommended",
+    "twoZone": true,
+    "brand": "Growatt",
+    "name": "Growatt WIT 18K-HU",
+    "tagline": "18 кВт, 3 фази, для бізнесу",
+    "powerKw": 18,
+    "phases": 3,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 36000,
+    "mppt": 2,
+    "switchoverMs": 10,
+    "generator": true,
+    "price": 91090,
+    "stock": "on_order",
+    "warrantyYears": 5,
+    "features": [
+      "Повне резервування від батареї",
+      "Сонячні панелі до 36 кВт",
+      "Захист IP66",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/growatt-wit-18k-hu"
+  },
+  {
+    "id": "growatt-wit-20k-hu",
+    "image": "/products/growatt-wit-20k-hu.webp",
+    "slug": "growatt-wit-20k-hu",
+    "category": "lift",
+    "brand": "Growatt",
+    "name": "Growatt WIT 20K-HU",
+    "tagline": "20 кВт, 3 фази, низьковольтна система 48 В",
+    "powerKw": 20,
+    "phases": 3,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 40000,
+    "mppt": 2,
+    "switchoverMs": 10,
+    "generator": true,
+    "price": 102090,
+    "stock": "on_order",
+    "warrantyYears": 5,
+    "features": [
+      "Для ліфтів і великих будинків",
+      "Струм батареї до 420 А",
+      "Сонячні панелі до 40 кВт",
+      "Захист IP66, гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/growatt-wit-20k-hu"
+  },
+  {
+    "id": "growatt-wit-25k-hu",
+    "image": "/products/growatt-wit-25k-hu.webp",
+    "slug": "growatt-wit-25k-hu",
+    "category": "lift",
+    "brand": "Growatt",
+    "name": "Growatt WIT 25K-HU",
+    "tagline": "25 кВт, 3 фази, низьковольтна система 48 В",
+    "powerKw": 25,
+    "phases": 3,
+    "voltageClass": "LV",
+    "batteryVoltage": 48,
+    "pvMaxW": 50000,
+    "mppt": 2,
+    "switchoverMs": 10,
+    "generator": true,
+    "price": 137600,
+    "stock": "in_stock",
+    "warrantyYears": 5,
+    "features": [
+      "Для ліфтів, агро- і промислових об'єктів",
+      "Сонячні панелі до 50 кВт",
+      "Захист IP66",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/inverters/growatt-wit-25k-hu"
+  },
+  {
+    "id": "lvtopsun-lv-512100",
+    "image": "/products/lvtopsun-lv-512100.webp",
+    "slug": "lvtopsun-lv-512100",
+    "category": "battery",
+    "brand": "LVTopSun",
+    "name": "LVTopSun LV-512100",
+    "tagline": "5,12 кВт·год, настінний модуль",
+    "capacityKwh": 5.12,
+    "batteryVoltage": 48,
+    "price": 32370,
+    "stock": "in_stock",
+    "warrantyYears": 5,
+    "features": [
+      "LiFePO4 51,2 В 100 А·год",
+      "Зв'язок CAN, RS485, RS232",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/batteries/lvtopsun-lv-512100"
+  },
+  {
+    "id": "lvtopsun-lvts-512100-g3",
+    "image": "/products/lvtopsun-lvts-512100-g3.webp",
+    "slug": "lvtopsun-lvts-512100-g3",
+    "category": "battery",
+    "brand": "LVTopSun",
+    "name": "LVTopSun LVTS-512100-G3",
+    "tagline": "5,12 кВт·год, понад 6 000 циклів",
+    "capacityKwh": 5.12,
+    "batteryVoltage": 48,
+    "cycles": 6000,
+    "price": 33980,
+    "stock": "on_order",
+    "warrantyYears": 5,
+    "features": [
+      "LiFePO4 51,2 В 100 А·год",
+      "Від 6 000 циклів",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/batteries/lvtopsun-lvts-512100-g3"
+  },
+  {
+    "id": "growatt-hope-5-0l-b1",
+    "image": "/products/growatt-hope-5-0l-b1.webp",
+    "slug": "growatt-hope-5-0l-b1",
+    "category": "battery",
+    "brand": "Growatt",
+    "name": "Growatt Hope 5.0L-B1",
+    "tagline": "5,12 кВт·год, рідна пара до Growatt",
+    "capacityKwh": 5.12,
+    "batteryVoltage": 48,
+    "price": 38560,
+    "stock": "on_order",
+    "warrantyYears": 5,
+    "features": [
+      "LiFePO4 51,2 В 100 А·год",
+      "Корисна ємність 5,0 кВт·год",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/batteries/growatt-hope-5-0l-b1"
+  },
+  {
+    "id": "growatt-axe-5-0l-c1",
+    "image": "/products/growatt-axe-5-0l-c1.webp",
+    "slug": "growatt-axe-5-0l-c1",
+    "category": "battery",
+    "brand": "Growatt",
+    "name": "Growatt AXE 5.0L-C1",
+    "tagline": "5,12 кВт·год, гарантія 10 років",
+    "capacityKwh": 5.12,
+    "batteryVoltage": 48,
+    "price": 44770,
+    "stock": "on_order",
+    "warrantyYears": 10,
+    "features": [
+      "LiFePO4 без кобальту",
+      "Корисна ємність 5,0 кВт·год",
+      "Гарантія 10 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/batteries/growatt-axe-5-0l-c1"
+  },
+  {
+    "id": "lvtopsun-lvts-512200-g3",
+    "image": "/products/lvtopsun-lvts-512200-g3.webp",
+    "slug": "lvtopsun-lvts-512200-g3",
+    "category": "battery",
+    "brand": "LVTopSun",
+    "name": "LVTopSun LVTS-512200-G3",
+    "tagline": "10,24 кВт·год в одному корпусі",
+    "capacityKwh": 10.24,
+    "batteryVoltage": 48,
+    "price": 62090,
+    "stock": "in_stock",
+    "warrantyYears": 5,
+    "features": [
+      "LiFePO4 51,2 В 200 А·год",
+      "Зв'язок CAN, RS485, RS232",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/batteries/lvtopsun-lvts-512200-g3"
+  },
+  {
+    "id": "lvtopsun-lvts-512314-g4",
+    "image": "/products/lvtopsun-lvts-512314-g4.webp",
+    "slug": "lvtopsun-lvts-512314-g4",
+    "category": "battery",
+    "brand": "LVTopSun",
+    "name": "LVTopSun LVTS-512314-G4",
+    "tagline": "16,07 кВт·год, підлоговий, IP65",
+    "capacityKwh": 16.07,
+    "batteryVoltage": 48,
+    "price": 80080,
+    "stock": "in_stock",
+    "warrantyYears": 5,
+    "features": [
+      "LiFePO4 51,2 В 314 А·год, покоління G4",
+      "Захист IP65",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/batteries/lvtopsun-lvts-512314-g4"
+  },
+  {
+    "id": "enook-pw300-48",
+    "image": "/products/enook-pw300-48.webp",
+    "slug": "enook-pw300-48",
+    "category": "battery",
+    "brand": "ENOOK",
+    "name": "ENOOK PW300-48",
+    "tagline": "15,36 кВт·год, підлогова батарея",
+    "capacityKwh": 15.36,
+    "batteryVoltage": 48,
+    "price": 82340,
+    "stock": "on_order",
+    "warrantyYears": 5,
+    "features": [
+      "LiFePO4 51,2 В 300 А·год",
+      "Корисна ємність 13,8 кВт·год",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/batteries/enook-pw300-48"
+  },
+  {
+    "id": "growatt-hope-16lm-a1-b1",
+    "image": "/products/growatt-hope-16lm-a1-b1.webp",
+    "slug": "growatt-hope-16lm-a1-b1",
+    "category": "battery",
+    "brand": "Growatt",
+    "name": "Growatt HOPE 16LM-A1&B1",
+    "tagline": "16 кВт·год, рідна пара до Growatt",
+    "capacityKwh": 16,
+    "batteryVoltage": 48,
+    "price": 83910,
+    "stock": "in_stock",
+    "warrantyYears": 5,
+    "features": [
+      "LiFePO4 51,2 В 314 А·год",
+      "Підлоговий корпус",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/batteries/growatt-hope-16lm-a1-b1"
+  },
+  {
+    "id": "enook-51-2v-314ah",
+    "image": "/products/enook-51-2v-314ah.webp",
+    "slug": "enook-51-2v-314ah",
+    "category": "battery",
+    "brand": "ENOOK",
+    "name": "ENOOK 51.2V 314Ah",
+    "tagline": "16,07 кВт·год в одному корпусі",
+    "capacityKwh": 16.07,
+    "batteryVoltage": 48,
+    "price": 87960,
+    "stock": "on_order",
+    "warrantyYears": 5,
+    "features": [
+      "LiFePO4 51,2 В 314 А·год",
+      "Зв'язок CAN, RS232, RS485",
+      "Гарантія 5 років"
+    ],
+    "sourceUrl": "https://envio.com.ua/catalog/batteries/enook-51-2v-314ah"
   }
 ]

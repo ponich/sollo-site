@@ -18,6 +18,10 @@ const formatKwh = (value) => `${value.toLocaleString('uk-UA', { maximumFractionD
 const absoluteUrl = (path) => `${site.url}${path}`;
 const PROJECTS_PATH = '/nashi-roboty/';
 const SERVICES_PATH = '/posluhy/';
+// The kit we promote first everywhere
+const BASE_KIT_ID = 'kit-start-growatt';
+// Calculator order: the promoted kit first, then the bigger and the cheaper base kits
+const BASE_KIT_ORDER = ['kit-start-growatt', 'kit-baza', 'kit-start'];
 const OSBB_PATH = '/dlya-osbb/';
 const BUSINESS_PATH = '/dlya-biznesu/';
 const ARTICLES_PATH = '/statti/';
@@ -119,7 +123,8 @@ function prepareCatalog(rawProducts) {
       capacityKwh: batteries.reduce((sum, part) => sum + part.product.capacityKwh * part.qty, 0),
       warrantyYears: null,
       mountingKitPrice,
-      price: priced ? parts.reduce((sum, part) => sum + part.product.price * part.qty, 0) + mountingKitPrice : null,
+      // Turnkey kits have one price for equipment, switchboard, installation and delivery
+      price: product.turnkeyPrice || (priced ? parts.reduce((sum, part) => sum + part.product.price * part.qty, 0) + mountingKitPrice : null),
       parts: parts.map((part) => ({ qty: part.qty, name: part.product.name, path: productPath(part.product) })),
     };
   });
@@ -224,7 +229,7 @@ function kitCard(kit, featured) {
   const url = productPath(kit);
   return `
     <article class="kit">
-      ${featured ? '<span class="kit__ribbon">Найчастіше обирають</span>' : ''}
+      ${featured ? '<span class="kit__ribbon">Рекомендуємо</span>' : ''}
       <a class="kit__photo" href="${url}" tabindex="-1" aria-hidden="true">
         ${picture({ photoId: kit.image, widths: [480, 800, 1200], sizes: '(max-width: 760px) 100vw, 25vw' })}
       </a>
@@ -238,10 +243,10 @@ function kitCard(kit, featured) {
         </dl>
         <ul class="kit__components">
           ${kit.parts.map((part) => `<li>${part.qty > 1 ? `${part.qty} × ` : ''}${esc(part.name)}</li>`).join('')}
-          <li>${KIT_MOUNTING_LABELS[kit.mountingKit]}</li>
+          <li>${kit.turnkeyPrice ? 'Щиток, монтаж і доставка' : KIT_MOUNTING_LABELS[kit.mountingKit]}</li>
         </ul>
         <div class="kit__footer">
-          <div class="kit__price">${priceHtml(kit)}<span class="kit__price-note">обладнання і монтажний набір</span></div>
+          <div class="kit__price">${priceHtml(kit)}<span class="kit__price-note">${kit.turnkeyPrice ? 'під ключ: з щитком, монтажем і доставкою' : 'обладнання і монтажний набір'}</span></div>
           <a class="btn btn--outline" href="${url}">Детальніше</a>
         </div>
       </div>
@@ -605,7 +610,11 @@ function calculatorData(products) {
   const data = products
     .filter((p) => (p.category === 'inverter' || p.category === 'battery') && p.price !== null)
     .map((p) => ({ ...Object.fromEntries(fields.filter((f) => p[f] !== undefined).map((f) => [f, p[f]])), url: productPath(p) }));
-  return `<script type="application/json" id="products-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+  // Turnkey base kits the calculator offers first, in the order we promote them
+  const baseKits = BASE_KIT_ORDER.map((id) => products.find((p) => p.id === id)).filter((k) => k && k.price)
+    .map((k) => ({ id: k.id, name: k.name, price: k.price, powerKw: k.powerKw, capacityKwh: k.capacityKwh, phases: k.phases, twoZone: Boolean(k.twoZone), parts: k.parts.map((p) => (p.qty > 1 ? `${p.qty} × ${p.name}` : p.name)), url: productPath(k) }));
+  return `<script type="application/json" id="base-kits-data">${JSON.stringify(baseKits).replace(/</g, '\\u003c')}</script>
+      <script type="application/json" id="products-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
       <script type="application/json" id="pricing-data">${JSON.stringify({ ...site.pricing, minHomeInverterKw: site.minHomeInverterKw })}</script>`;
 }
 
@@ -717,6 +726,17 @@ function bundlesSection() {
     </section>`;
 }
 
+function baseKitOffer(kits) {
+  const kit = kits.find((k) => k.id === BASE_KIT_ID);
+  if (!kit) return '';
+  return `<a class="hero__offer" href="${productPath(kit)}">
+            <span class="hero__offer-label">Базовий комплект</span>
+            <span class="hero__offer-text">${esc(kit.name.replace('Комплект ', ''))}: ${formatKw(kit.powerKw)} і ${formatKwh(kit.capacityKwh)}</span>
+            <strong>${formatPrice(kit.price)} під ключ</strong>
+            <span aria-hidden="true">→</span>
+          </a>`;
+}
+
 function homePage(products, projects, assetVersion) {
   const kits = products.filter((p) => p.category === 'kit');
   const catalog = products.filter((p) => p.category === 'inverter' || p.category === 'battery');
@@ -732,6 +752,7 @@ function homePage(products, projects, assetVersion) {
             <a href="#calculator" class="btn btn--primary btn--lg">Підібрати систему</a>
             <a href="#bundles" class="btn btn--ghost btn--lg">Збірки та ціни</a>
           </div>
+          ${baseKitOffer(kits)}
         </div>
         <div class="hero__visual">
           <div class="hero__art" role="img" aria-label="Лампочка світиться: світло увімкнене">
@@ -950,7 +971,7 @@ function homePage(products, projects, assetVersion) {
           </div>
           <p class="section-lead">Інвертор, акумулятори і захист, які ми вже багато разів ставили разом. Найшвидший шлях до світла без вивчення характеристик.</p>
         </div>
-        <div class="kits__grid">${kits.map((kit) => kitCard(kit, kit.id === 'kit-house')).join('')}</div>
+        <div class="kits__grid">${kits.map((kit) => kitCard(kit, kit.id === BASE_KIT_ID)).join('')}</div>
         ${houseSizing()}
       </div>
     </section>
@@ -1125,7 +1146,7 @@ function houseSizing() {
 }
 
 function categoryGrid(category, items) {
-  if (category === 'kit') return `<div class="kits__grid">${items.map((kit) => kitCard(kit, kit.id === 'kit-house')).join('')}</div>${houseSizing()}`;
+  if (category === 'kit') return `<div class="kits__grid">${items.map((kit) => kitCard(kit, kit.id === BASE_KIT_ID)).join('')}</div>${houseSizing()}`;
   if (category === 'inverter') {
     return INVERTER_GROUPS.map((group) => `
       <div class="catalog-group">
@@ -1204,6 +1225,11 @@ function specRows(product) {
 
 function kitComposition(kit) {
   const lines = kit.parts.map((part) => `<li><a href="${part.path}">${part.qty > 1 ? `${part.qty} × ` : ''}${esc(part.name)}</a></li>`);
+  if (kit.turnkeyPrice) {
+    lines.push('<li>Щиток із захистом, монтаж і доставка</li>');
+    return `<h2>Склад комплекту</h2><ul class="checklist checklist--dark">${lines.join('')}</ul>
+    <p class="pdp__aside-note">Ціна під ключ: обладнання, щиток, монтаж і доставка вже враховані.</p>`;
+  }
   lines.push(`<li>${KIT_MOUNTING_LABELS[kit.mountingKit]} — ${formatPrice(kit.mountingKitPrice)}</li>`);
   return `<h2>Склад комплекту</h2><ul class="checklist checklist--dark">${lines.join('')}</ul>
     <p class="pdp__aside-note">Монтаж і налаштування — від ${formatPrice(site.pricing.installation)} для звичайної квартири${kit.phases === 3 ? ', для трифазних систем після огляду' : ''}.</p>`;

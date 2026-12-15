@@ -39,6 +39,8 @@ const BATTERY_USABLE_SHARE = 0.9;
 const INVERTER_EFFICIENCY = 0.92;
 const MAX_BATTERIES = 16;
 const MAX_QUANTITY = 9;
+// A 5 kWh base kit is limited by its battery to about 5 kW of continuous load
+const BASE_KIT_MAX_RUNNING_W = 5000;
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -59,6 +61,7 @@ function readJson(selector, fallback) {
 
 const calc = {
   products: readJson('#products-data', []),
+  baseKits: readJson('#base-kits-data', []),
   pricing: readJson('#pricing-data', { mountingKit: { single: 0, three: 0 }, installation: 0, minHomeInverterKw: 0 }),
   quantities: Object.fromEntries(APPLIANCES.map((a) => [a.id, a.qty])),
   hours: 4,
@@ -109,8 +112,25 @@ function pickBatteries(inverter, batteryKwh) {
   return (sameBrand.length ? sameBrand : options).sort((a, b) => a.total - b.total)[0];
 }
 
+// Base kits come first whenever they cover the need: one phase, no night tariff, enough power and capacity.
+// «Рекомендований» starts from the promoted Growatt kit, «Бюджетний» from the cheapest kit that fits.
+function pickBaseKit(needs, tier) {
+  if (calc.phases !== 1 || calc.twoZone) return null;
+  const fits = calc.baseKits.filter((kit) => kit.phases === 1 && kit.powerKw >= needs.requiredKw
+    && needs.runningW <= BASE_KIT_MAX_RUNNING_W * Math.max(1, kit.capacityKwh / 5.12)
+    && kit.capacityKwh >= needs.batteryKwh);
+  if (!fits.length) return null;
+  return tier === 'budget' ? [...fits].sort((x, y) => x.price - y.price)[0] : fits[0];
+}
+
 function recommendSystem(needs) {
   if (calc.phases !== 1) return null;
+  const kitTier = availableOptions().includes(calc.option) ? calc.option : 'recommended';
+  const kit = pickBaseKit(needs, kitTier);
+  if (kit) {
+    const runtimeHours = needs.averageW > 0 ? (kit.capacityKwh * 1000 * BATTERY_USABLE_SHARE * INVERTER_EFFICIENCY) / needs.averageW : 0;
+    return { tier: kitTier, kit, capacityKwh: kit.capacityKwh, runtimeHours, price: kit.price };
+  }
   const tier = availableOptions().includes(calc.option) ? calc.option : 'recommended';
   const inverter = pickInverter(tier, needs.requiredKw);
   if (!inverter) return null;
@@ -140,7 +160,10 @@ function calcSummary(needs, system) {
     `Прилади: ${appliances}`,
     `Потрібно: інвертор від ${formatKw(needs.requiredKw)}, АКБ від ${formatKwh(needs.batteryKwh)}`,
   ];
-  if (system) {
+  if (system && system.kit) {
+    lines.push(`Базовий комплект: ${system.kit.name} (${system.kit.parts.join(' + ')})`);
+    lines.push(`Під ключ з щитком, монтажем і доставкою: ${formatPrice(system.kit.price)}`);
+  } else if (system) {
     lines.push(`Варіант: ${OPTION_LABELS[system.tier]}. ${system.inverter.name} + ${system.count} × ${system.battery.name}`);
     lines.push(`Монтажний набір: ${formatPrice(system.mountingKit)}`);
     lines.push(system.installation ? `Монтаж: ${formatPrice(system.installation)}` : 'Монтаж: не потрібен');
@@ -182,7 +205,26 @@ function optionSwitch(activeTier) {
   return `<div class="options" role="group" aria-label="Варіант системи">${options.map((tier) => `<button type="button" data-option="${tier}" class="${tier === activeTier ? 'is-active' : ''}" aria-pressed="${tier === activeTier}">${OPTION_LABELS[tier]}</button>`).join('')}</div>`;
 }
 
+function kitHtml(system) {
+  const kit = system.kit;
+  const runtimeShare = Math.min(100, Math.round((calc.hours / system.runtimeHours) * 100));
+  return `
+    <div class="recommend">
+      ${optionSwitch(system.tier)}
+      <p class="recommend__note"><span class="recommend__badge">Базовий комплект</span> Вам підходить готовий комплект під ключ: щиток, монтаж і доставка вже в ціні.</p>
+      <a class="recommend__item recommend__item--kit" href="${kit.url}">
+        <span><strong>${escapeHtml(kit.name)}</strong><small>${kit.parts.map(escapeHtml).join(' + ')}</small></span><span>${formatPrice(kit.price)}</span>
+      </a>
+      <div class="recommend__total"><span>Під ключ</span><strong>${formatPrice(kit.price)}</strong></div>
+      <div class="runtime">
+        <div class="runtime__bar"><span style="--share: ${runtimeShare}%"></span></div>
+        <p>${formatKwh(kit.capacityKwh)} вистачить приблизно на <strong>${Math.floor(system.runtimeHours)} год</strong> при вашому споживанні.</p>
+      </div>
+    </div>`;
+}
+
 function systemHtml(system) {
+  if (system.kit) return kitHtml(system);
   const note = system.tier === 'budget'
     ? 'Простий інвертор: тримає резерв, але не заряджає батарею за нічним тарифом.'
     : 'Заряджає батарею за розкладом: з двозонним лічильником резерв дешевшає.';

@@ -4986,3 +4986,73 @@ input[type='range'] {
 .promo__video[data-play-once] {
   cursor: pointer;
 }
+
+/* Base kit offer under the hero buttons */
+.hero__offer {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 22px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid rgba(217, 138, 23, 0.4);
+  box-shadow: 0 10px 30px rgba(217, 138, 23, 0.12);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.hero__offer:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(217, 138, 23, 0.2);
+}
+
+.hero__offer-label {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--night);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.hero__offer-text {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.hero__offer strong {
+  font-family: var(--font-accent);
+  color: var(--amber-deep);
+}
+
+/* The ribbon sits on the right so it does not cover our logo on kit pictures */
+.kit__ribbon {
+  left: auto;
+  right: 16px;
+}
+
+/* Calculator: base kit suggestion */
+.recommend__badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--night);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.recommend__item--kit strong {
+  display: block;
+}
+
+.recommend__item--kit small {
+  display: block;
+  margin-top: 2px;
+  opacity: 0.75;
+  font-size: 0.8rem;
+}
