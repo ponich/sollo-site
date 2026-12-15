@@ -142,6 +142,7 @@ function priceHtml(product, className = 'price') {
 
 function specList(product) {
   const specs = [];
+  if (product.powerW) specs.push(`${formatNumber(product.powerW)} Вт`);
   if (product.powerKw) specs.push(formatKw(product.powerKw));
   if (product.phases) specs.push(product.phases === 3 ? '3 фази' : '1 фаза');
   if (product.capacityKwh) specs.push(formatKwh(product.capacityKwh));
@@ -159,10 +160,15 @@ function productDescription(product) {
   return text.length > 300 ? `${text.slice(0, 297)}…` : text;
 }
 
+// The big number on a product card; some accessories (meters, adapters) have none
 function headlineSpec(product) {
-  if (product.category === 'battery') return { value: product.capacityKwh.toLocaleString('uk-UA', { maximumFractionDigits: 2 }), unit: 'кВт·год' };
-  return { value: product.powerKw.toLocaleString('uk-UA', { maximumFractionDigits: 1 }), unit: 'кВт' };
+  if (product.powerW) return { value: formatNumber(product.powerW), unit: 'Вт' };
+  if (product.capacityKwh && (product.category === 'battery' || !product.powerKw || product.capacityKwh > product.powerKw)) return { value: product.capacityKwh.toLocaleString('uk-UA', { maximumFractionDigits: 2 }), unit: 'кВт·год' };
+  if (product.powerKw) return { value: product.powerKw.toLocaleString('uk-UA', { maximumFractionDigits: 1 }), unit: 'кВт' };
+  return null;
 }
+
+const typeLabel = (product) => product.typeLabel || CATEGORIES[product.category].label;
 
 function productIllustration(product) {
   if (product.category === 'battery') {
@@ -209,11 +215,11 @@ function productCard(product, index = 0) {
   return `
     <article class="product" data-category="${product.category}" data-tier="${product.tier || ''}" data-price="${product.price ?? ''}" data-order="${index}">
       <a class="product__visual ${visualClass}" href="${url}" tabindex="-1" aria-hidden="true">
-        <span class="product__spec"><strong>${spec.value}</strong>${spec.unit}</span>
+        ${spec ? `<span class="product__spec"><strong>${spec.value}</strong>${spec.unit}</span>` : ''}
         ${hasPhoto ? picture({ photoId: product.image, alt: product.name }) : productIllustration(product)}
       </a>
       <div class="product__body">
-        <div class="product__brand">${esc(product.brand)} · ${CATEGORIES[product.category].label}</div>
+        <div class="product__brand">${esc(product.brand)} · ${esc(typeLabel(product))}</div>
         <h3 class="product__name"><a href="${url}">${esc(product.name)}</a></h3>
         <p class="product__tagline">${esc(product.tagline)}</p>
         <div class="chips">${tierChip(product)}${chips(specList(product).slice(0, 3))}${stockChip(product)}</div>
@@ -392,6 +398,10 @@ function footer() {
         <a href="${categoryPath('inverter')}">Гібридні інвертори</a>
         <a href="${categoryPath('battery')}">Акумулятори LiFePO4</a>
         <a href="${categoryPath('lift')}">Резервне живлення ліфтів</a>
+        <a href="${categoryPath('commercial')}">Для бізнесу і промисловості</a>
+        <a href="${categoryPath('grid')}">Мережеві інвертори</a>
+        <a href="${categoryPath('panel')}">Сонячні панелі</a>
+        <a href="${categoryPath('accessory')}">Станції та аксесуари</a>
         <a href="${SERVICES_PATH}">Монтаж і сервіс</a>
         <a href="${PROJECTS_PATH}">Наші роботи</a>
         <a href="/#calculator">Калькулятор підбору</a>
@@ -473,6 +483,10 @@ const GOOGLE_CATEGORIES = {
   lift: 'Hardware > Power & Electrical Supplies > Power Inverters',
   kit: 'Hardware > Power & Electrical Supplies > Power Inverters',
   battery: 'Electronics > Electronics Accessories > Power > Batteries',
+  grid: 'Hardware > Power & Electrical Supplies > Power Inverters',
+  commercial: 'Hardware > Power & Electrical Supplies > Power Inverters',
+  panel: 'Hardware > Power & Electrical Supplies',
+  accessory: 'Hardware > Power & Electrical Supplies',
 };
 
 // 14 days under Ukrainian consumer law, the buyer pays for sending the item back
@@ -1006,6 +1020,10 @@ function homePage(products, projects, assetVersion) {
         <div class="catalog__more">
           <a class="btn btn--outline" href="${categoryPath('inverter')}">Усі гібридні інвертори</a>
           <a class="btn btn--outline" href="${categoryPath('battery')}">Усі акумулятори</a>
+          <a class="btn btn--outline" href="${categoryPath('commercial')}">Для бізнесу і промисловості</a>
+          <a class="btn btn--outline" href="${categoryPath('grid')}">Мережеві інвертори</a>
+          <a class="btn btn--outline" href="${categoryPath('panel')}">Сонячні панелі</a>
+          <a class="btn btn--outline" href="${categoryPath('accessory')}">Станції та аксесуари</a>
         </div>
         <p class="note">Ціни орієнтовні та залежать від курсу. Точну ціну і наявність підтвердить менеджер.</p>
       </div>
@@ -1161,7 +1179,9 @@ function categoryGrid(category, items) {
         <div class="products">${items.filter((p) => p.voltageClass === cls).map(productCard).join('')}</div>
       </div>`).join('');
   }
-  return `<div class="products">${items.map(productCard).join('')}</div>`;
+  // New sections read best from the smallest to the biggest
+  const sorted = ['grid', 'commercial', 'panel', 'accessory'].includes(category) ? [...items].sort((x, y) => x.price - y.price) : items;
+  return `<div class="products">${sorted.map(productCard).join('')}</div>`;
 }
 
 function categoryPage(category, products, assetVersion) {
@@ -1202,14 +1222,15 @@ function categoryPage(category, products, assetVersion) {
 const yesNo = (value) => (value ? 'Так' : 'Ні');
 
 function specRows(product) {
-  const isInverter = product.category === 'inverter' || product.category === 'lift';
+  const isInverter = ['inverter', 'lift', 'grid'].includes(product.category) || (product.category === 'commercial' && /інвертор/i.test(product.typeLabel || ''));
   return [
-    ['Тип', CATEGORIES[product.category].label],
+    ['Тип', typeLabel(product)],
     product.brand && ['Бренд', product.brand],
     product.powerKw && ['Номінальна потужність', formatKw(product.powerKw)],
     product.peakKw && ['Пікова потужність', formatKw(product.peakKw)],
     product.phases && ['Фазність', product.phases === 3 ? 'Трифазний' : 'Однофазний'],
-    isInverter && ['Система батарей', product.voltageClass === 'HV' ? `Високовольтна, ${product.batteryVoltageLabel}` : 'Низьковольтна, 48 В'],
+    isInverter && (product.gridTie ? ['Система батарей', 'Без акумулятора: працює разом із мережею'] : ['Система батарей', product.voltageClass === 'HV' ? `Високовольтна, ${product.batteryVoltageLabel}` : 'Низьковольтна, 48 В']),
+    product.powerW && ['Потужність панелі', `${formatNumber(product.powerW)} Вт`],
     product.category === 'battery' && ['Напруга', '51,2 В (система 48 В)'],
     product.capacityKwh && ['Ємність', formatKwh(product.capacityKwh)],
     product.cycles && ['Ресурс', `${formatNumber(product.cycles)} циклів`],
