@@ -358,7 +358,7 @@ function logo() {
 
 // Every catalog section, for the «Каталог» dropdown in the top menu
 const CATALOG_MENU = [
-  ['kit', 'Готові комплекти', 'Інвертор, батарея і монтаж під ключ'],
+  ['kit', 'Готові комплекти', 'Інвертор, батарея і монтажний набір'],
   ['inverter', 'Гібридні інвертори', 'Для квартири, будинку й бізнесу'],
   ['battery', 'Акумулятори', 'LiFePO4 на 5–16 кВт·год'],
   ['lift', 'Для ліфтів ОСББ', 'Трифазні системи 20–30 кВт'],
@@ -764,8 +764,8 @@ function baseKitOffer(kits) {
             <span class="hero__offer-body">
               <span class="hero__offer-label">Базовий комплект</span>
               <span class="hero__offer-name">${esc(kit.name.replace('Комплект ', ''))}</span>
-              <span class="hero__offer-text">${formatKw(kit.powerKw)} і ${formatKwh(kit.capacityKwh)} · щиток, монтаж і доставка</span>
-              <span class="hero__offer-price"><strong>${formatPrice(kit.price)}</strong> під ключ <span aria-hidden="true">→</span></span>
+              <span class="hero__offer-text">${formatKw(kit.powerKw)} і ${formatKwh(kit.capacityKwh)} · монтаж окремо, від ${formatPrice(site.pricing.installation)}</span>
+              <span class="hero__offer-price"><strong>${formatPrice(kit.price)}</strong> обладнання і монтажний набір <span aria-hidden="true">→</span></span>
             </span>
           </a>`;
 }

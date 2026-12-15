@@ -129,7 +129,8 @@ function recommendSystem(needs) {
   const kit = pickBaseKit(needs, kitTier);
   if (kit) {
     const runtimeHours = needs.averageW > 0 ? (kit.capacityKwh * 1000 * BATTERY_USABLE_SHARE * INVERTER_EFFICIENCY) / needs.averageW : 0;
-    return { tier: kitTier, kit, capacityKwh: kit.capacityKwh, runtimeHours, price: kit.price };
+    const installation = calc.withInstallation ? calc.pricing.installation : 0;
+    return { tier: kitTier, kit, capacityKwh: kit.capacityKwh, runtimeHours, installation, price: kit.price + installation };
   }
   const tier = availableOptions().includes(calc.option) ? calc.option : 'recommended';
   const inverter = pickInverter(tier, needs.requiredKw);
@@ -162,7 +163,9 @@ function calcSummary(needs, system) {
   ];
   if (system && system.kit) {
     lines.push(`Базовий комплект: ${system.kit.name} (${system.kit.parts.join(' + ')})`);
-    lines.push(`Під ключ з щитком, монтажем і доставкою: ${formatPrice(system.kit.price)}`);
+    lines.push(`Комплект з монтажним набором: ${formatPrice(system.kit.price)}`);
+    lines.push(system.installation ? `Монтаж: ${formatPrice(system.installation)}` : 'Монтаж: не потрібен');
+    lines.push(`Разом ≈ ${formatPrice(system.price)}`);
   } else if (system) {
     lines.push(`Варіант: ${OPTION_LABELS[system.tier]}. ${system.inverter.name} + ${system.count} × ${system.battery.name}`);
     lines.push(`Монтажний набір: ${formatPrice(system.mountingKit)}`);
@@ -211,11 +214,15 @@ function kitHtml(system) {
   return `
     <div class="recommend">
       ${optionSwitch(system.tier)}
-      <p class="recommend__note"><span class="recommend__badge">Базовий комплект</span> Вам підходить готовий комплект під ключ: щиток, монтаж і доставка вже в ціні.</p>
+      <p class="recommend__note"><span class="recommend__badge">Базовий комплект</span> Вам підходить готовий комплект: інвертор, батарея і монтажний набір.</p>
       <a class="recommend__item recommend__item--kit" href="${kit.url}">
         <span><strong>${escapeHtml(kit.name)}</strong><small>${kit.parts.map(escapeHtml).join(' + ')}</small></span><span>${formatPrice(kit.price)}</span>
       </a>
-      <div class="recommend__total"><span>Під ключ</span><strong>${formatPrice(kit.price)}</strong></div>
+      ${system.installation ? `
+      <div class="recommend__item recommend__item--service">
+        <span>Монтаж і налаштування, квартира</span><span>${formatPrice(system.installation)}</span>
+      </div>` : ''}
+      <div class="recommend__total"><span>Разом, орієнтовно</span><strong>${formatPrice(system.price)}</strong></div>
       <div class="runtime">
         <div class="runtime__bar"><span style="--share: ${runtimeShare}%"></span></div>
         <p>${formatKwh(kit.capacityKwh)} вистачить приблизно на <strong>${Math.floor(system.runtimeHours)} год</strong> при вашому споживанні.</p>
