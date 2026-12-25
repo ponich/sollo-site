@@ -33,7 +33,7 @@ function sitemap(paths, lastmod) {
 
 function robots() {
   if (site.noindexAll) return 'User-agent: *\nDisallow: /\n';
-  return `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${absoluteUrl('/sitemap.xml')}\n`;
+  return `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/\n\nSitemap: ${absoluteUrl('/sitemap.xml')}\n`;
 }
 
 async function loadData() {
