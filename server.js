@@ -6,7 +6,6 @@ const crypto = require('node:crypto');
 const { build, rebuildProductPage, DIST_DIR } = require('./scripts/build');
 const site = require('./src/site');
 const { updateReviews, readReviews } = require('./src/reviews');
-const { handleAdmin } = require('./src/admin');
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || undefined;
@@ -400,7 +399,6 @@ async function serveStatic(req, res, url) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   try {
-    if (await handleAdmin(req, res, url, clientIp(req))) return;
     if (url.pathname === '/api/leads' && req.method === 'POST') {
       await handleCreateLead(req, res);
       return;
