@@ -5274,3 +5274,67 @@ input[type='range'] {
   transform: scale(1.22);
   transform-origin: 50% 64%;
 }
+
+/* «Про компанію»: legal details */
+.company {
+  background: var(--paper-2);
+}
+
+.company__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+
+.company h2 {
+  margin-bottom: 6px;
+}
+
+.company__en {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.company__details {
+  margin: 0;
+  padding: 8px clamp(18px, 2.5vw, 28px);
+  border-radius: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.company__details div {
+  display: grid;
+  grid-template-columns: minmax(0, 170px) minmax(0, 1fr);
+  gap: 4px 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.company__details div:last-child {
+  border-bottom: 0;
+}
+
+.company__details dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.company__details dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .company__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .company__details div {
+    grid-template-columns: 1fr;
+  }
+}

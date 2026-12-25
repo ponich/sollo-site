@@ -385,6 +385,7 @@ function header() {
         <a href="${BUSINESS_PATH}">Для бізнесу</a>
         <a href="${SERVICES_PATH}">Послуги</a>
         <a href="${PROJECTS_PATH}">Наші роботи</a>
+        <a href="/#company">Про компанію</a>
       </nav>
       <div class="topbar__contacts">
         <div class="topbar__phones">
@@ -428,6 +429,7 @@ function footer() {
         <a href="${BUSINESS_PATH}">Для бізнесу</a>
         <a href="${ARTICLES_PATH}">Статті</a>
         <a href="${ARTICLES_PATH}svitlodim-dlya-osbb/">Програма «СвітлоДІМ»</a>
+        <a href="/#company">Про компанію</a>
       </nav>
       <div class="footer__nav">
         <span class="footer__title">Контакти</span>
@@ -752,6 +754,29 @@ function bundlesSection() {
             <a class="btn btn--primary" href="#contact" data-consult="Встановлення мого обладнання">Замовити встановлення</a>
           </article>
         </div>
+      </div>
+    </section>`;
+}
+
+function companySection() {
+  const c = site.company;
+  const rows = [
+    ['Юридична адреса', c.address],
+    ['Оподаткування', c.taxation],
+    ['Директор', c.director],
+  ];
+  return `
+    <section class="company" id="company">
+      <div class="container company__grid">
+        <div>
+          <p class="kicker">Про компанію</p>
+          <h2>${esc(c.name)}</h2>
+          <p class="company__en" lang="en">${esc(c.nameEn)}</p>
+          <p class="section-lead"><strong>Чим займаємось:</strong> ${esc(c.activity.charAt(0).toLowerCase() + c.activity.slice(1))}</p>
+        </div>
+        <dl class="company__details">
+          ${rows.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}
+        </dl>
       </div>
     </section>`;
 }
@@ -1136,6 +1161,7 @@ function homePage(products, projects, assetVersion) {
         </div>
       </div>
     </section>
+    ${companySection()}
     ${contactSection()}`;
 
   return layout({
