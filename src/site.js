@@ -16,8 +16,14 @@ module.exports = {
   company: {
     name: 'ТОВ «СВІТЛО ОН»',
     nameEn: 'LLC "LIGHT ON"',
+    edrpou: '46578873',
+    // Поточний рахунок у гривні.
+    bank: { iban: 'UA543220010000026004700029263', name: 'АТ «УНІВЕРСАЛ БАНК»', mfo: '322001' },
     address: '02072, м. Київ, просп. Миколи Бажана, 16, нежитлове приміщення 2',
     taxation: 'платник єдиного податку 3 групи',
+    // VAT: keep payer false until the ТОВ is in the VAT payer register.
+    // When the certificate arrives: payer true and ipn = the VAT payer number (ІПН).
+    vat: { payer: false, ipn: '', rate: 20 },
     director: 'Лук\'яненко Олександр Васильович',
     activity: 'Продаж інверторів і акумуляторів через інтернет, монтаж і налаштування систем резервного живлення.',
   },

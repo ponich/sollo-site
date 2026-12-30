@@ -442,7 +442,7 @@ function footer() {
       </div>
     </div>
     <div class="container footer__bottom">
-      <span>© ${new Date().getFullYear()} ${site.name}</span>
+      <span>© ${new Date().getFullYear()} ${site.name} · ${esc(site.company.name)}, код ЄДРПОУ ${esc(site.company.edrpou)}</span>
       <span>Фото: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
     </div>
   </footer>
@@ -758,11 +758,26 @@ function bundlesSection() {
     </section>`;
 }
 
+// VAT is off until the ТОВ is a registered VAT payer (site.company.vat.payer).
+function vatOn() {
+  return Boolean(site.company.vat && site.company.vat.payer);
+}
+
+function vatPriceNote() {
+  return vatOn() ? ` Ціни вказано з ПДВ ${site.company.vat.rate || 20}%.` : '';
+}
+
 function companySection() {
   const c = site.company;
   const rows = [
+    ['Код ЄДРПОУ', c.edrpou],
+    ...(c.bank && c.bank.iban ? [
+      ['IBAN', c.bank.iban],
+      ['Банк', `${c.bank.name}, МФО ${c.bank.mfo}`],
+    ] : []),
+    ...(vatOn() && c.vat.ipn ? [['ІПН платника ПДВ', c.vat.ipn]] : []),
     ['Юридична адреса', c.address],
-    ['Оподаткування', c.taxation],
+    ['Оподаткування', vatOn() ? `${c.taxation}, платник ПДВ` : c.taxation],
     ['Директор', c.director],
   ];
   return `
@@ -1069,7 +1084,7 @@ function homePage(products, projects, assetVersion) {
           <a class="btn btn--outline" href="${categoryPath('panel')}">Сонячні панелі</a>
           <a class="btn btn--outline" href="${categoryPath('accessory')}">Станції та аксесуари</a>
         </div>
-        <p class="note">Ціни орієнтовні та залежать від курсу. Точну ціну і наявність підтвердить менеджер.</p>
+        <p class="note">Ціни орієнтовні та залежать від курсу. Точну ціну і наявність підтвердить менеджер.${vatPriceNote()}</p>
       </div>
     </section>
 
@@ -1249,7 +1264,7 @@ function categoryPage(category, products, assetVersion) {
     <section class="catalog catalog--page">
       <div class="container">
         ${categoryGrid(category, items)}
-        <p class="note">Ціни орієнтовні та залежать від курсу. Точну ціну і наявність підтвердить менеджер.</p>
+        <p class="note">Ціни орієнтовні та залежать від курсу. Точну ціну і наявність підтвердить менеджер.${vatPriceNote()}</p>
       </div>
     </section>
     ${contactSection(category === 'lift' ? 'Резервне живлення ліфта для ОСББ' : `${meta.navTitle}: потрібна консультація з вибору`)}`;
